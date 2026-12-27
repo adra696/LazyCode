@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
+<title>Esercizi Python</title>
+<meta name="claude:search" content="Eserciziario di Python per telefono, con capitoli su liste e dizionari. Si scrive codice in un editor con tasti per i simboli, Python vero lo esegue nel browser e lo verifica su più dati, con errori spiegati in italiano. Il livello sale piano in base ai risultati e gli esercizi sbagliati tornano nei giorni seguenti. Tre schermate sobrie: Oggi, Esercizi, Progressi.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#141416" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icone/icona.svg"><link rel="apple-touch-icon" href="icone/icona-180.png">
+<link rel="stylesheet" href="stile.css">
+</head><body>
+<nav id="nav" aria-label="Sezioni">
+ <a href="#oggi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg>Oggi</a>
+ <a href="#esercizi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>Esercizi</a>
+ <a href="#progressi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M6 16v-4M12 16V8M18 16V4"/></svg>Progressi</a>
+</nav>
+<main id="oggi" class="wrap" hidden>
+ <h1>Esercizi Python</h1>
+ <p id="sommario" class="muto"></p>
+ <article id="scheda"><p id="s_tipo" class="muto"></p><h2 id="s_titolo"></h2><p id="s_testo"></p><pre id="s_dato"></pre><a id="s_apri" class="primo" href="#">Risolvi</a></article>
+ <section id="rif" hidden><h2>Da rifare oggi</h2><div class="righe" id="rif_l"></div></section>
+ <section><h2>Cosa studi</h2><div class="scelta" data-capitoli></div>
+  <p id="liv" class="forte"></p><p id="livd" class="muto"></p>
+  <div class="act"><button type="button" id="giu">Più facile</button><button type="button" id="su">Più difficile</button></div></section>
+</main>
+<main id="esercizi" class="wrap" hidden>
+ <h1>Esercizi</h1><div class="scelta" data-capitoli></div>
+ <p id="c_desc" class="muto"></p><div id="parti"></div>
+</main>
+<main id="progressi" class="wrap" hidden>
+ <h1>Progressi</h1><p id="p_somma" class="muto"></p>
+ <div id="p_cap"></div>
+ <section><h2>Copia dei progressi</h2><p class="muto">I progressi stanno solo in questo browser. Con una copia li porti su un altro dispositivo o indirizzo.</p>
+  <div class="act"><button type="button" id="esporta">Copia</button><button type="button" id="incolla">Ripristina</button></div>
+  <div id="imp" hidden><label for="imp_t">Incolla qui la copia. Sostituisce i progressi di questo browser.</label><textarea id="imp_t" rows="4" spellcheck="false" autocapitalize="off"></textarea><div class="act"><button type="button" id="imp_ok">Sostituisci i progressi</button></div></div>
+  <p id="imp_e" class="muto" role="status"></p></section>
+ <section id="inst" hidden><h2>Installazione</h2><p class="muto">Per averla come app, apri il menu del browser (su iPhone il pulsante Condividi) e scegli Aggiungi a schermata Home. Dopo il primo avvio funziona anche senza rete.</p><p id="inst_s" class="muto"></p></section>
+ <details><summary>Misure su questo dispositivo</summary><dl id="mis"></dl>
+  <p class="muto">numpy pesa altri 3–9 MB e si scarica solo se tocchi il pulsante.</p>
+  <div class="act"><button type="button" id="np">Prova numpy</button><button type="button" id="copia_m">Copia le misure</button></div><p id="np_e" class="muto" role="status"></p></details>
+ <button type="button" id="azzera" class="testo">Azzera i progressi</button>
+</main>
+<main id="ex" hidden>
+ <div class="top"><button type="button" id="back" class="testo">‹ Indietro</button><span id="pos" class="muto"></span></div>
+ <div class="due">
+  <div class="con"><h1 id="ttl"></h1><p id="task"></p></div>
+  <div class="lav">
+   <div class="ed"><pre id="given" aria-label="Codice già dato"></pre>
+    <div class="strati"><pre id="hl" aria-hidden="true"></pre>
+    <textarea id="code" aria-label="Il tuo codice" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="enter"></textarea></div></div>
+   <div class="keys" id="keys" role="group" aria-label="Simboli"></div>
+   <div class="words" id="words" role="group" aria-label="Parole"></div>
+   <div class="act"><button type="button" id="run" class="primo">Verifica</button><button type="button" id="try">Esegui</button><button type="button" id="hint">Aiuto</button></div>
+   <div id="out" aria-live="polite"></div>
+  </div>
+ </div>
+</main>
+<footer id="py" hidden role="status"><span id="py_t"></span><i id="py_b"></i></footer>
+<noscript>Serve JavaScript attivo.</noscript>
+<script type="module" src="app.js"></script>
+</body></html>

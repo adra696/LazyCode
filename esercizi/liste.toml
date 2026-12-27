@@ -1,0 +1,714 @@
+# Capitolo "Liste". Come aggiungere esercizi: vedi ../ISTRUZIONI.md
+titolo = 'Liste'
+ordine = 1
+descrizione = 'Creazione, slicing, metodi, ordinamento e comprehension.'
+argomenti = ['Creazione', 'Indici e slicing', 'Metodi', 'Ordinamento', 'Comprehension', 'Cicli']
+
+[[parti]]
+nome = 'Una riga'
+descrizione = 'La sintassi di base, un’istruzione alla volta.'
+
+[[parti]]
+nome = 'Più righe'
+descrizione = 'Cicli, passaggi intermedi e combinazioni.'
+
+[[parti]]
+nome = 'Piccole funzioni'
+descrizione = 'Con def e return, provate su più chiamate.'
+
+[[parti]]
+nome = 'Problemi'
+descrizione = 'Funzioni in cui il procedimento va trovato, non solo scritto.'
+
+# ---------- Una riga
+
+[[esercizi]]
+id = 'crea'
+parte = 1
+livello = 1
+argomento = 'Creazione'
+titolo = 'Lista letterale'
+testo = 'Crea `spesa` con tre stringhe: pane, latte, uova, in quest’ordine.'
+dati = ['']
+controlla = ['spesa']
+aiuto = 'Quadre fuori, virgole in mezzo, ogni testo tra apici.'
+soluzione = "spesa = ['pane', 'latte', 'uova']"
+
+[[esercizi]]
+id = 'zeri'
+parte = 1
+livello = 1
+argomento = 'Creazione'
+titolo = 'Lista di zeri'
+testo = 'Crea `zeri`: una lista con `n` zeri, senza scriverli uno a uno.'
+dati = ['n = 5', 'n = 0', 'n = 12']
+controlla = ['zeri']
+aiuto = 'Una lista si può moltiplicare per un intero.'
+soluzione = 'zeri = [0] * n'
+
+[[esercizi]]
+id = 'range'
+parte = 1
+livello = 2
+argomento = 'Creazione'
+titolo = 'Da range a lista'
+testo = 'Crea la lista `pari` con i numeri pari da 0 a `n`, `n` compreso se è pari.'
+dati = ['n = 10', 'n = 7', 'n = 0']
+controlla = ['pari']
+aiuto = 'range(inizio, fine, passo) esclude la fine. Per averne una lista passalo a list().'
+soluzione = 'pari = list(range(0, n + 1, 2))'
+
+[[esercizi]]
+id = 'estremi'
+parte = 1
+livello = 1
+argomento = 'Indici e slicing'
+titolo = 'Primo e ultimo'
+testo = 'Metti in `primo` il primo elemento di `voti` e in `ultimo` l’ultimo.'
+dati = ['voti = [24, 30, 18, 27]', 'voti = [21]', 'voti = [19, 28]']
+controlla = ['primo', 'ultimo']
+aiuto = 'Si conta da 0. Gli indici negativi partono dal fondo.'
+soluzione = '''
+primo = voti[0]
+ultimo = voti[-1]
+'''
+
+[[esercizi]]
+id = 'fette'
+parte = 1
+livello = 1
+argomento = 'Indici e slicing'
+titolo = 'Primi e ultimi elementi'
+testo = 'Metti in `testa` i primi tre elementi di `dati` e in `coda` gli ultimi due.'
+dati = ['dati = [3, 1, 4, 1, 5, 9]', 'dati = [10, 20, 30]', 'dati = [7, 8, 9, 0]']
+controlla = ['testa', 'coda']
+aiuto = 'lista[inizio:fine], con la fine esclusa. Un estremo omesso significa “fino in fondo”.'
+soluzione = '''
+testa = dati[:3]
+coda = dati[-2:]
+'''
+
+[[esercizi]]
+id = 'passo'
+parte = 1
+livello = 2
+argomento = 'Indici e slicing'
+titolo = 'Slicing con passo'
+testo = 'Da `dati` ricava `alterni` (un elemento sì e uno no, dal primo) e `rovescio` (al contrario). `dati` non deve cambiare.'
+dati = ['dati = [1, 2, 3, 4, 5]', "dati = ['a', 'b']", 'dati = [9, 8, 7, 6]']
+controlla = ['alterni', 'rovescio', 'dati']
+invariati = ['dati']
+aiuto = 'Il terzo numero dello slice è il passo, e può essere negativo.'
+soluzione = '''
+alterni = dati[::2]
+rovescio = dati[::-1]
+'''
+
+[[esercizi]]
+id = 'aggiungi'
+parte = 1
+livello = 1
+argomento = 'Metodi'
+titolo = 'In fondo e in testa'
+testo = 'Aggiungi `100` in fondo a `coda` e `0` all’inizio, modificando la lista.'
+dati = ['coda = [5, 6]', 'coda = []', 'coda = [1, 2, 3]']
+controlla = ['coda']
+sul_posto = ['coda']
+aiuto = '.append(x) mette in fondo. .insert(posizione, x) dove vuoi.'
+soluzione = '''
+coda.append(100)
+coda.insert(0, 0)
+'''
+
+[[esercizi]]
+id = 'togli'
+parte = 1
+livello = 2
+argomento = 'Metodi'
+titolo = 'Togliere elementi'
+testo = 'Elimina da `pila` la prima `"x"`. Poi togli l’ultimo elemento rimasto e salvalo in `preso`.'
+dati = ["pila = ['a', 'x', 'b', 'c']", "pila = ['x', 'z']", "pila = ['q', 'x', 'x']"]
+controlla = ['pila', 'preso']
+sul_posto = ['pila']
+aiuto = '.remove(valore) cerca il valore. .pop() toglie l’ultimo e lo restituisce.'
+soluzione = '''
+pila.remove('x')
+preso = pila.pop()
+'''
+
+[[esercizi]]
+id = 'cerca'
+parte = 1
+livello = 2
+argomento = 'Metodi'
+titolo = 'Contare e trovare'
+testo = 'Metti in `quanti` quante volte `30` compare in `voti` e in `dove` la posizione della prima volta.'
+dati = ['voti = [24, 30, 18, 30]', 'voti = [30]', 'voti = [18, 19, 30, 30, 30]']
+controlla = ['quanti', 'dove']
+aiuto = 'Sono due metodi: .count(x) e .index(x).'
+soluzione = '''
+quanti = voti.count(30)
+dove = voti.index(30)
+'''
+
+[[esercizi]]
+id = 'sorted'
+parte = 1
+livello = 2
+argomento = 'Ordinamento'
+titolo = 'Copia ordinata'
+testo = 'Crea `classifica` con i `punti` dal più alto al più basso. `punti` deve restare com’è.'
+dati = ['punti = [40, 95, 60]', 'punti = [1, 2, 3, 3]', 'punti = []']
+controlla = ['classifica', 'punti']
+invariati = ['punti']
+aiuto = 'sorted(...) restituisce una lista nuova. Per l’ordine inverso c’è reverse=True.'
+soluzione = 'classifica = sorted(punti, reverse=True)'
+
+[[esercizi]]
+id = 'sort'
+parte = 1
+livello = 1
+argomento = 'Ordinamento'
+titolo = 'Ordinare sul posto'
+testo = 'Ordina `tempi` dal più piccolo al più grande modificando proprio quella lista.'
+dati = ['tempi = [9.8, 9.2, 10.1]', 'tempi = [3, 1, 2]', 'tempi = [5, 5, 1]']
+controlla = ['tempi']
+sul_posto = ['tempi']
+aiuto = 'Il metodo .sort() lavora sul posto e restituisce None, quindi non serve =.'
+soluzione = 'tempi.sort()'
+
+[[esercizi]]
+id = 'key'
+parte = 1
+livello = 3
+argomento = 'Ordinamento'
+titolo = 'Ordinare per una chiave'
+testo = '`esami` contiene coppie (nome, voto). Crea `ordinati`, dal voto più alto al più basso.'
+dati = ["esami = [('Fisica', 27), ('Analisi', 24), ('Lab', 30)]", "esami = [('A', 18), ('B', 19)]", "esami = [('Z', 30), ('Y', 21), ('X', 25)]"]
+controlla = ['ordinati']
+parole = ['lambda']
+aiuto = 'key= vuole una funzione che, data una coppia, restituisce il valore da confrontare: lambda e: e[1].'
+soluzione = 'ordinati = sorted(esami, key=lambda e: e[1], reverse=True)'
+
+[[esercizi]]
+id = 'quadrati'
+parte = 1
+livello = 2
+argomento = 'Comprehension'
+titolo = 'Trasformare'
+testo = 'Con una list comprehension crea `quadrati`: il quadrato di ogni elemento di `nums`.'
+dati = ['nums = [1, 2, 3, 4]', 'nums = []', 'nums = [-3, 10]']
+controlla = ['quadrati']
+richiede = 'list comprehension'
+aiuto = '[espressione for x in lista]. La potenza si scrive **.'
+soluzione = 'quadrati = [x ** 2 for x in nums]'
+
+[[esercizi]]
+id = 'filtra'
+parte = 1
+livello = 2
+argomento = 'Comprehension'
+titolo = 'Filtrare'
+testo = 'Con una list comprehension crea `valide`: solo le `misure` maggiori di zero.'
+dati = ['misure = [2.5, -1, 0, 3.1]', 'misure = [-1, -2]', 'misure = [4, 0, 6]']
+controlla = ['valide']
+richiede = 'list comprehension'
+aiuto = 'La condizione che filtra va in fondo: [x for x in lista if ...].'
+soluzione = 'valide = [x for x in misure if x > 0]'
+
+[[esercizi]]
+id = 'taglia'
+parte = 1
+livello = 3
+argomento = 'Comprehension'
+titolo = 'Scegliere il valore'
+testo = 'Con una list comprehension crea `pulite`: come `misure`, ma con `0` al posto di ogni valore negativo.'
+dati = ['misure = [3, -2, 5, -7]', 'misure = [-1]', 'misure = [0, 1, 2]']
+controlla = ['pulite']
+richiede = 'list comprehension'
+aiuto = 'Quando serve anche else, la scelta va prima del for: [a if cond else b for x in lista].'
+soluzione = 'pulite = [x if x >= 0 else 0 for x in misure]'
+
+# ---------- Più righe
+
+[[esercizi]]
+id = 'cumulata'
+parte = 2
+livello = 3
+argomento = 'Cicli'
+titolo = 'Somme parziali'
+testo = 'Crea `cumulata`: in ogni posizione, la somma degli elementi di `passi` fino a quel punto.'
+dati = ['passi = [2, 3, 5]', 'passi = []', 'passi = [1, -1, 4, 0]']
+controlla = ['cumulata']
+aiuto = 'Parti da un totale a 0 e una lista vuota. A ogni giro aggiorna il totale e aggiungilo in fondo.'
+soluzione = '''
+cumulata = []
+totale = 0
+for x in passi:
+    totale += x
+    cumulata.append(totale)
+'''
+
+[[esercizi]]
+id = 'scambia'
+parte = 2
+livello = 3
+argomento = 'Indici e slicing'
+titolo = 'Scambiare due elementi'
+testo = 'Scambia il primo e l’ultimo elemento di `v`, modificando la lista.'
+dati = ['v = [1, 2, 3, 4]', 'v = [7, 8]', 'v = [5]']
+controlla = ['v']
+sul_posto = ['v']
+aiuto = 'Python assegna due valori insieme: a, b = b, a.'
+soluzione = 'v[0], v[-1] = v[-1], v[0]'
+
+[[esercizi]]
+id = 'separa'
+parte = 2
+livello = 3
+argomento = 'Cicli'
+titolo = 'Dividere in due liste'
+testo = 'Dividi `nums` in due liste, `pari` e `dispari`, mantenendo l’ordine.'
+dati = ['nums = [3, 8, 5, 2]', 'nums = [1, 1]', 'nums = [0, -3, 4]']
+controlla = ['pari', 'dispari']
+aiuto = 'x % 2 è il resto della divisione per 2.'
+soluzione = '''
+pari = []
+dispari = []
+for x in nums:
+    if x % 2 == 0:
+        pari.append(x)
+    else:
+        dispari.append(x)
+'''
+
+[[esercizi]]
+id = 'posizioni'
+parte = 2
+livello = 4
+argomento = 'Cicli'
+titolo = 'Indici che superano una soglia'
+testo = 'Crea `picchi` con gli indici, non i valori, degli elementi di `segnale` maggiori di `soglia`.'
+dati = ["segnale = [0.2, 1.5, 0.9, 2.1]\nsoglia = 1", "segnale = [1, 1]\nsoglia = 1", "segnale = [5, 0, 5, 5]\nsoglia = 2"]
+controlla = ['picchi']
+aiuto = 'for i, x in enumerate(lista) dà insieme indice e valore.'
+soluzione = '''
+picchi = []
+for i, x in enumerate(segnale):
+    if x > soglia:
+        picchi.append(i)
+'''
+
+[[esercizi]]
+id = 'unici'
+parte = 2
+livello = 3
+argomento = 'Metodi'
+titolo = 'Togliere i ripetuti'
+testo = 'Crea `unici` con gli elementi di `dati` senza ripetizioni, nell’ordine in cui compaiono.'
+dati = ['dati = [3, 1, 3, 2, 1]', 'dati = []', "dati = ['b', 'a', 'b']"]
+controlla = ['unici']
+aiuto = 'Aggiungi un elemento solo se non è già in unici: if x not in unici.'
+soluzione = '''
+unici = []
+for x in dati:
+    if x not in unici:
+        unici.append(x)
+'''
+
+[[esercizi]]
+id = 'griglia'
+parte = 2
+livello = 4
+argomento = 'Creazione'
+titolo = 'Lista di liste'
+testo = 'Crea `griglia` con `righe` righe e `colonne` colonne di zeri. Poi metti `1` nella prima cella della prima riga: le altre righe non devono cambiare.'
+dati = ["righe = 2\ncolonne = 3", "righe = 1\ncolonne = 1", "righe = 3\ncolonne = 2"]
+controlla = ['griglia']
+aiuto = '[[0] * colonne] * righe ripete la stessa riga: modificandone una cambiano tutte. Creane una nuova a ogni giro.'
+soluzione = '''
+griglia = [[0] * colonne for _ in range(righe)]
+griglia[0][0] = 1
+'''
+
+[[esercizi]]
+id = 'differenze'
+parte = 2
+livello = 4
+argomento = 'Comprehension'
+titolo = 'Differenze consecutive'
+testo = 'Crea `intervalli` con la differenza tra ogni elemento di `tempi` e quello precedente.'
+dati = ['tempi = [0, 2, 5, 9]', 'tempi = [4]', 'tempi = [10, 7, 7]']
+controlla = ['intervalli']
+aiuto = 'zip(tempi, tempi[1:]) accoppia ogni elemento con il successivo.'
+soluzione = 'intervalli = [b - a for a, b in zip(tempi, tempi[1:])]'
+
+[[esercizi]]
+id = 'troncata'
+parte = 2
+livello = 4
+argomento = 'Ordinamento'
+titolo = 'Media senza gli estremi'
+testo = 'Metti in `media` la media di `misure` dopo aver scartato una volta il valore più basso e una volta il più alto. `misure` non deve cambiare.'
+dati = ['misure = [9.8, 9.7, 12.0, 9.9]', 'misure = [1, 2, 3]', 'misure = [5, 5, 5, 1, 9]']
+controlla = ['media', 'misure']
+invariati = ['misure']
+aiuto = 'Una copia ordinata ha gli estremi in prima e ultima posizione. Poi sum(...) / len(...).'
+soluzione = '''
+centrali = sorted(misure)[1:-1]
+media = sum(centrali) / len(centrali)
+'''
+
+[[esercizi]]
+id = 'podio'
+parte = 2
+livello = 4
+argomento = 'Ordinamento'
+titolo = 'I primi tre nomi'
+testo = '`gara` contiene coppie (nome, punti). Crea `podio` con i soli nomi dei tre punteggi più alti, dal primo al terzo.'
+dati = ["gara = [('Ada', 7), ('Bo', 9), ('Cy', 4), ('Di', 8)]", "gara = [('X', 1), ('Y', 2), ('Z', 3)]", "gara = [('A', 5), ('B', 1), ('C', 6), ('D', 2), ('E', 9)]"]
+controlla = ['podio']
+aiuto = 'Tre passaggi: ordina con key e reverse, prendi i primi tre, estrai il nome.'
+soluzione = '''
+ordinati = sorted(gara, key=lambda c: c[1], reverse=True)
+podio = [nome for nome, punti in ordinati[:3]]
+'''
+
+# ---------- Piccole funzioni
+
+[[esercizi]]
+id = 'f_media'
+parte = 3
+livello = 3
+argomento = 'Cicli'
+funzione = 'media(valori)'
+testo = 'Scrivi `media(valori)`, che restituisce la media di una lista di numeri. Se la lista è vuota restituisce `None`.'
+chiamate = ['[2, 4, 9]', '[]', '[1.5]', '[0, 0, 3, 1]']
+aiuto = 'Una lista vuota conta come falsa: if not valori. Poi return sum(valori) / len(valori).'
+soluzione = '''
+def media(valori):
+    if not valori:
+        return None
+    return sum(valori) / len(valori)
+'''
+
+[[esercizi]]
+id = 'f_conta'
+parte = 3
+livello = 3
+argomento = 'Comprehension'
+funzione = 'conta_sopra(valori, soglia)'
+testo = 'Scrivi `conta_sopra(valori, soglia)`, che restituisce quanti elementi sono maggiori di `soglia`.'
+chiamate = ['[18, 25, 30, 22], 22', '[], 0', '[1, 1, 1], 0', '[-5, 2], 2']
+aiuto = 'Filtra con una comprehension e conta con len().'
+soluzione = '''
+def conta_sopra(valori, soglia):
+    return len([x for x in valori if x > soglia])
+'''
+
+[[esercizi]]
+id = 'f_ruota'
+parte = 3
+livello = 4
+argomento = 'Indici e slicing'
+funzione = 'ruota(lista, k)'
+testo = 'Scrivi `ruota(lista, k)`, che restituisce una lista nuova con i primi `k` elementi spostati in fondo. `k` va da 0 alla lunghezza della lista.'
+chiamate = ['[1, 2, 3, 4], 1', "['a', 'b', 'c'], 2", '[1, 2], 0', '[1, 2], 2']
+aiuto = 'Due slice uniti con +.'
+soluzione = '''
+def ruota(lista, k):
+    return lista[k:] + lista[:k]
+'''
+
+[[esercizi]]
+id = 'f_ultimi'
+parte = 3
+livello = 4
+argomento = 'Indici e slicing'
+funzione = 'ultimi(lista, n)'
+testo = 'Scrivi `ultimi(lista, n)`, che restituisce gli ultimi `n` elementi. Con `n` uguale a 0 restituisce una lista vuota. `n` non supera la lunghezza.'
+chiamate = ['[1, 2, 3, 4], 2', '[1, 2, 3], 0', '[1, 2, 3], 3', "['x'], 1"]
+aiuto = 'Attenzione: -0 è 0, quindi lista[-0:] è tutta la lista. Calcola l’indice di partenza con len(lista) - n.'
+soluzione = '''
+def ultimi(lista, n):
+    return lista[len(lista) - n:]
+'''
+
+[[esercizi]]
+id = 'f_inserisci'
+parte = 3
+livello = 4
+argomento = 'Metodi'
+funzione = 'inserisci(ordinata, x)'
+testo = 'Scrivi `inserisci(ordinata, x)`, che restituisce una lista nuova, ancora ordinata, con `x` in più. La lista ricevuta non deve cambiare.'
+chiamate = ['[1, 4, 9], 5', '[], 3', '[1, 2], 0', '[1, 2, 2], 2']
+aiuto = 'Copia la lista, aggiungi x alla copia, riordina la copia e restituiscila.'
+soluzione = '''
+def inserisci(ordinata, x):
+    nuova = ordinata.copy()
+    nuova.append(x)
+    nuova.sort()
+    return nuova
+'''
+
+[[esercizi]]
+id = 'f_normalizza'
+parte = 3
+livello = 4
+argomento = 'Comprehension'
+funzione = 'normalizza(valori)'
+testo = 'Scrivi `normalizza(valori)`, che restituisce una lista nuova con ogni valore diviso per il massimo. Il massimo è sempre positivo.'
+chiamate = ['[1, 2, 4]', '[5]', '[0, 3, -3, 6]']
+aiuto = 'Calcola max(valori) una volta sola, prima della comprehension.'
+soluzione = '''
+def normalizza(valori):
+    m = max(valori)
+    return [x / m for x in valori]
+'''
+
+[[esercizi]]
+id = 'f_mediana'
+parte = 3
+livello = 5
+argomento = 'Ordinamento'
+funzione = 'mediana(valori)'
+testo = 'Scrivi `mediana(valori)`: il valore centrale dei dati ordinati o, se sono in numero pari, la media dei due centrali. La lista ricevuta non deve cambiare.'
+chiamate = ['[5, 1, 3]', '[4, 1, 3, 2]', '[7]', '[10, 2]']
+aiuto = 'n // 2 è la divisione intera. Con n pari i due centrali sono in posizione n // 2 - 1 e n // 2.'
+soluzione = '''
+def mediana(valori):
+    v = sorted(valori)
+    n = len(v)
+    m = n // 2
+    if n % 2 == 1:
+        return v[m]
+    return (v[m - 1] + v[m]) / 2
+'''
+
+[[esercizi]]
+id = 'f_blocchi'
+parte = 3
+livello = 5
+argomento = 'Indici e slicing'
+funzione = 'blocchi(lista, n)'
+testo = 'Scrivi `blocchi(lista, n)`, che divide la lista in pezzi lunghi `n`. L’ultimo può essere più corto.'
+chiamate = ['[1, 2, 3, 4, 5], 2', '[], 3', '[1, 2, 3], 3', '[1, 2, 3], 1']
+aiuto = 'range(0, len(lista), n) dà gli indici di partenza dei pezzi.'
+soluzione = '''
+def blocchi(lista, n):
+    return [lista[i:i + n] for i in range(0, len(lista), n)]
+'''
+
+[[esercizi]]
+id = 'f_appiattisci'
+parte = 3
+livello = 5
+argomento = 'Comprehension'
+funzione = 'appiattisci(matrice)'
+testo = 'Scrivi `appiattisci(matrice)`, che da una lista di liste restituisce una lista sola con tutti gli elementi.'
+chiamate = ['[[1, 2], [3], [4, 5]]', '[]', "[['a'], [], ['b']]"]
+aiuto = 'I due for si scrivono nell’ordine dei cicli annidati: prima le righe, poi gli elementi.'
+soluzione = '''
+def appiattisci(matrice):
+    return [x for riga in matrice for x in riga]
+'''
+
+[[esercizi]]
+id = 'f_trasposta'
+parte = 3
+livello = 5
+argomento = 'Creazione'
+funzione = 'trasposta(matrice)'
+testo = 'Scrivi `trasposta(matrice)`, che scambia righe e colonne e restituisce una lista di liste. Le righe hanno tutte la stessa lunghezza.'
+chiamate = ['[[1, 2, 3], [4, 5, 6]]', '[[7]]', '[[1], [2]]']
+aiuto = 'La colonna j è [riga[j] for riga in matrice]. Serve una lista di queste, una per ogni j.'
+soluzione = '''
+def trasposta(matrice):
+    return [[riga[j] for riga in matrice] for j in range(len(matrice[0]))]
+'''
+
+[[esercizi]]
+id = 'f_mobile'
+parte = 3
+livello = 5
+argomento = 'Cicli'
+funzione = 'media_mobile(valori, n)'
+testo = 'Scrivi `media_mobile(valori, n)`, che restituisce la media di ogni gruppo di `n` elementi consecutivi.'
+chiamate = ['[1, 2, 3, 6], 2', '[4, 4, 4], 3', '[1, 5], 1', '[3, 0, 0, 9, 3], 3']
+aiuto = 'I gruppi sono len(valori) - n + 1. Quello che parte da i è valori[i:i + n].'
+soluzione = '''
+def media_mobile(valori, n):
+    medie = []
+    for i in range(len(valori) - n + 1):
+        medie.append(sum(valori[i:i + n]) / n)
+    return medie
+'''
+
+# ---------- Problemi
+
+[[esercizi]]
+id = 'g_massimo'
+parte = 4
+livello = 4
+argomento = 'Indici e slicing'
+funzione = 'indice_massimo(valori)'
+testo = 'Scrivi `indice_massimo(valori)`, che restituisce la posizione del valore più grande. Se compare più volte, vale la prima. La lista non è mai vuota.'
+chiamate = ['[3, 9, 2, 9]', '[5]', '[-4, -1, -7]']
+aiuto = 'max(valori) dà il valore. Un metodo delle liste ne dà la posizione.'
+soluzione = '''
+def indice_massimo(valori):
+    return valori.index(max(valori))
+'''
+
+[[esercizi]]
+id = 'g_varianza'
+parte = 4
+livello = 4
+argomento = 'Comprehension'
+funzione = 'varianza(valori)'
+testo = 'Scrivi `varianza(valori)`, che restituisce la media dei quadrati degli scarti dalla media (si divide per il numero di valori).'
+chiamate = ['[2, 4, 6]', '[5, 5]', '[1]', '[0, 1, 4, 7]']
+aiuto = 'Calcola prima la media, poi somma (x - m) ** 2 su tutti i valori e dividi per len(valori).'
+soluzione = '''
+def varianza(valori):
+    m = sum(valori) / len(valori)
+    return sum([(x - m) ** 2 for x in valori]) / len(valori)
+'''
+
+[[esercizi]]
+id = 'g_derivata'
+parte = 4
+livello = 5
+argomento = 'Cicli'
+funzione = 'derivata(x, y)'
+testo = 'Scrivi `derivata(x, y)`, che restituisce i rapporti incrementali: per ogni coppia di punti consecutivi, la variazione di `y` divisa per quella di `x`.'
+chiamate = ['[0, 1, 3], [0, 2, 8]', '[0, 2], [5, 5]', '[1, 2, 4, 5], [1, 4, 0, 2]']
+aiuto = 'Con n punti i rapporti sono n - 1. Scorri gli indici da 0 a len(x) - 2.'
+soluzione = '''
+def derivata(x, y):
+    return [(y[i + 1] - y[i]) / (x[i + 1] - x[i]) for i in range(len(x) - 1)]
+'''
+
+[[esercizi]]
+id = 'g_picchi'
+parte = 4
+livello = 5
+argomento = 'Cicli'
+funzione = 'massimi_locali(valori)'
+testo = 'Scrivi `massimi_locali(valori)`, che restituisce gli indici degli elementi maggiori sia del precedente sia del successivo. Il primo e l’ultimo non contano.'
+chiamate = ['[1, 3, 2, 5, 4]', '[1, 2, 3]', '[2, 2, 2]', '[0, 9, 0, 9, 9, 0]']
+aiuto = 'Scorri gli indici da 1 a len(valori) - 2 e confronta ogni elemento con i due vicini.'
+soluzione = '''
+def massimi_locali(valori):
+    return [i for i in range(1, len(valori) - 1) if valori[i - 1] < valori[i] > valori[i + 1]]
+'''
+
+[[esercizi]]
+id = 'g_comuni'
+parte = 4
+livello = 5
+argomento = 'Metodi'
+funzione = 'comuni(a, b)'
+testo = 'Scrivi `comuni(a, b)`, che restituisce gli elementi presenti in entrambe le liste, senza ripetizioni e nell’ordine di `a`.'
+chiamate = ['[3, 1, 3, 2], [2, 3]', '[1, 2], [3]', '[], [1]', "['x', 'y', 'x'], ['x', 'x']"]
+aiuto = 'Due condizioni insieme: x è in b, e x non è già nel risultato.'
+soluzione = '''
+def comuni(a, b):
+    trovati = []
+    for x in a:
+        if x in b and x not in trovati:
+            trovati.append(x)
+    return trovati
+'''
+
+[[esercizi]]
+id = 'g_codifica'
+parte = 4
+livello = 6
+argomento = 'Cicli'
+funzione = 'codifica(lista)'
+testo = 'Scrivi `codifica(lista)`, che riassume gli elementi uguali consecutivi in coppie (valore, quante volte).'
+chiamate = ["['a', 'a', 'b', 'a']", '[]', '[7, 7, 7]', '[1, 2, 2, 3]']
+aiuto = 'Tieni il risultato in una lista. Se x è uguale al valore dell’ultima coppia, sostituiscila con una che conta uno in più; altrimenti aggiungi (x, 1).'
+soluzione = '''
+def codifica(lista):
+    coppie = []
+    for x in lista:
+        if coppie and coppie[-1][0] == x:
+            coppie[-1] = (x, coppie[-1][1] + 1)
+        else:
+            coppie.append((x, 1))
+    return coppie
+'''
+
+[[esercizi]]
+id = 'g_istogramma'
+parte = 4
+livello = 6
+argomento = 'Creazione'
+funzione = 'istogramma(valori, estremi)'
+testo = 'Scrivi `istogramma(valori, estremi)`, che conta quanti valori cadono in ogni intervallo tra estremi consecutivi. L’estremo sinistro è incluso, il destro escluso; chi è fuori non si conta.'
+chiamate = ['[1, 2, 2, 5, 9], [0, 2, 4, 8]', '[], [0, 1]', '[0, 1, 2, 3], [0, 1, 3]']
+aiuto = 'Con n estremi gli intervalli sono n - 1. Per ciascuno conta i valori con basso <= v < alto.'
+soluzione = '''
+def istogramma(valori, estremi):
+    conteggi = []
+    for basso, alto in zip(estremi, estremi[1:]):
+        conteggi.append(len([v for v in valori if basso <= v < alto]))
+    return conteggi
+'''
+
+[[esercizi]]
+id = 'g_crescente'
+parte = 4
+livello = 6
+argomento = 'Indici e slicing'
+funzione = 'tratto_crescente(valori)'
+testo = 'Scrivi `tratto_crescente(valori)`, che restituisce il tratto consecutivo più lungo in cui ogni valore è maggiore del precedente. A parità di lunghezza vale il primo.'
+chiamate = ['[5, 1, 2, 4, 3, 6]', '[]', '[3, 2, 1]', '[1, 2, 1, 2]', '[4, 1, 2, 3]']
+aiuto = 'Tieni due liste: il tratto in corso e il migliore finora. Quando la crescita si interrompe, il tratto in corso riparte da [x].'
+soluzione = '''
+def tratto_crescente(valori):
+    migliore = []
+    tratto = []
+    for x in valori:
+        if tratto and x > tratto[-1]:
+            tratto = tratto + [x]
+        else:
+            tratto = [x]
+        if len(tratto) > len(migliore):
+            migliore = tratto
+    return migliore
+'''
+
+[[esercizi]]
+id = 'g_frequenza'
+parte = 4
+livello = 6
+argomento = 'Ordinamento'
+funzione = 'per_frequenza(lista)'
+testo = 'Scrivi `per_frequenza(lista)`, che restituisce gli elementi senza ripetizioni, dal più al meno frequente. A parità di frequenza resta l’ordine in cui compaiono.'
+chiamate = ["['b', 'a', 'c', 'a']", '[]', '[3, 1, 1, 3, 2]']
+aiuto = 'Prima ricava gli elementi unici in ordine, poi ordinali con key: lista.count. L’ordinamento di Python mantiene l’ordine dei pari merito, anche con reverse=True.'
+soluzione = '''
+def per_frequenza(lista):
+    unici = []
+    for x in lista:
+        if x not in unici:
+            unici.append(x)
+    return sorted(unici, key=lista.count, reverse=True)
+'''
+
+[[esercizi]]
+id = 'g_prodotto'
+parte = 4
+livello = 6
+argomento = 'Comprehension'
+funzione = 'prodotto(a, b)'
+testo = 'Scrivi `prodotto(a, b)`, che restituisce il prodotto tra due matrici, date come liste di righe. Le dimensioni sono sempre compatibili.'
+chiamate = ['[[1, 2], [3, 4]], [[5, 6], [7, 8]]', '[[2]], [[3]]', '[[1, 0, 2]], [[1], [2], [3]]']
+aiuto = 'L’elemento (i, j) è la somma di a[i][k] * b[k][j] su tutti i k.'
+soluzione = '''
+def prodotto(a, b):
+    return [[sum([r[k] * b[k][j] for k in range(len(b))]) for j in range(len(b[0]))] for r in a]
+'''

@@ -1,0 +1,283 @@
+# Capitolo "Dizionari". Come aggiungere esercizi: vedi ../ISTRUZIONI.md
+titolo = 'Dizionari'
+ordine = 2
+descrizione = 'Chiavi e valori: leggere, modificare, scorrere, contare e raggruppare.'
+argomenti = ['Creazione', 'Lettura', 'Modifica', 'Scorrere', 'Comprehension']
+
+[[parti]]
+nome = 'Una riga'
+descrizione = 'La sintassi di base, un’istruzione alla volta.'
+
+[[parti]]
+nome = 'Più righe'
+descrizione = 'Cicli, conteggi e dizionari dentro dizionari.'
+
+[[parti]]
+nome = 'Piccole funzioni'
+descrizione = 'Con def e return, provate su più chiamate.'
+
+# ---------- Una riga
+
+[[esercizi]]
+id = 'd_crea'
+parte = 1
+livello = 1
+argomento = 'Creazione'
+titolo = 'Dizionario letterale'
+testo = 'Crea `eta` con due chiavi di testo: Ada vale `36`, Bo vale `41`.'
+dati = ['']
+controlla = ['eta']
+aiuto = 'Graffe fuori, chiave: valore dentro, virgola tra una coppia e l’altra.'
+soluzione = "eta = {'Ada': 36, 'Bo': 41}"
+
+[[esercizi]]
+id = 'd_leggi'
+parte = 1
+livello = 1
+argomento = 'Lettura'
+titolo = 'Leggere un valore'
+testo = 'Metti in `prezzo` il valore associato alla chiave `"pane"` nel dizionario `listino`.'
+dati = ["listino = {'latte': 1.6, 'pane': 2.4}", "listino = {'pane': 3}"]
+controlla = ['prezzo']
+aiuto = 'Come con le liste servono le quadre, ma dentro va la chiave.'
+soluzione = "prezzo = listino['pane']"
+
+[[esercizi]]
+id = 'd_imposta'
+parte = 1
+livello = 1
+argomento = 'Modifica'
+titolo = 'Aggiungere o cambiare'
+testo = 'Assegna `28` alla chiave `"Fisica"` di `voti`, sia che la chiave ci sia già sia che manchi.'
+dati = ["voti = {'Analisi': 25}", "voti = {'Fisica': 18, 'Lab': 30}", 'voti = {}']
+controlla = ['voti']
+sul_posto = ['voti']
+aiuto = 'Un’assegnazione con le quadre a sinistra crea la chiave o ne sostituisce il valore.'
+soluzione = "voti['Fisica'] = 28"
+
+[[esercizi]]
+id = 'd_get'
+parte = 1
+livello = 2
+argomento = 'Lettura'
+titolo = 'Una chiave che può mancare'
+testo = 'Metti in `quanti` il valore di `scorte` per la chiave contenuta in `nome`, oppure `0` se la chiave non c’è.'
+dati = ["scorte = {'viti': 40, 'dadi': 12}\nnome = 'dadi'", "scorte = {'viti': 40}\nnome = 'rondelle'", "scorte = {}\nnome = 'viti'"]
+controlla = ['quanti']
+aiuto = '.get(chiave, valore_di_riserva) non dà errore se la chiave manca.'
+soluzione = 'quanti = scorte.get(nome, 0)'
+sbagliate = ['quanti = scorte[nome]', 'quanti = scorte.get(nome)']
+
+[[esercizi]]
+id = 'd_pop'
+parte = 1
+livello = 2
+argomento = 'Modifica'
+titolo = 'Togliere una chiave'
+testo = 'Elimina la chiave `"tmp"` da `dati` e salva in `vecchio` il valore che aveva.'
+dati = ["dati = {'a': 1, 'tmp': 7}", "dati = {'tmp': 'x'}", "dati = {'tmp': 0, 'b': 2, 'c': 3}"]
+controlla = ['dati', 'vecchio']
+sul_posto = ['dati']
+aiuto = 'Esiste .pop() anche per i dizionari, ma vuole la chiave.'
+soluzione = "vecchio = dati.pop('tmp')"
+
+[[esercizi]]
+id = 'd_chiavi'
+parte = 1
+livello = 2
+argomento = 'Scorrere'
+titolo = 'Chiavi in ordine'
+testo = 'Crea `nomi`: la lista delle chiavi di `eta`, in ordine alfabetico.'
+dati = ["eta = {'Zoe': 20, 'Ada': 36, 'Leo': 28}", 'eta = {}', "eta = {'b': 1, 'a': 2}"]
+controlla = ['nomi']
+aiuto = 'Scorrere un dizionario dà le chiavi, quindi una funzione che ordina può riceverlo così com’è.'
+soluzione = 'nomi = sorted(eta)'
+
+[[esercizi]]
+id = 'd_valori'
+parte = 1
+livello = 2
+argomento = 'Scorrere'
+titolo = 'Sommare i valori'
+testo = 'Metti in `totale` la somma dei valori di `spese`.'
+dati = ["spese = {'affitto': 500, 'cibo': 210}", 'spese = {}', "spese = {'a': 1, 'b': 2, 'c': 3}"]
+controlla = ['totale']
+aiuto = '.values() dà i valori, e sum() li somma.'
+soluzione = 'totale = sum(spese.values())'
+
+[[esercizi]]
+id = 'd_zip'
+parte = 1
+livello = 3
+argomento = 'Creazione'
+titolo = 'Da due liste'
+testo = 'Crea `registro`, che associa a ogni elemento di `nomi` il voto nella stessa posizione di `voti`.'
+dati = ["nomi = ['Ada', 'Bo']\nvoti = [30, 27]", "nomi = []\nvoti = []", "nomi = ['x', 'y', 'z']\nvoti = [1, 2, 3]"]
+controlla = ['registro']
+aiuto = 'zip accoppia le due liste, e dict trasforma le coppie in un dizionario.'
+soluzione = 'registro = dict(zip(nomi, voti))'
+
+[[esercizi]]
+id = 'd_comp'
+parte = 1
+livello = 3
+argomento = 'Comprehension'
+titolo = 'Dict comprehension'
+testo = 'Con una dict comprehension crea `quadrati`, che associa a ogni numero di `nums` il suo quadrato.'
+dati = ['nums = [1, 2, 3]', 'nums = []', 'nums = [-4, 10]']
+controlla = ['quadrati']
+richiede = 'dict comprehension'
+aiuto = 'Come una list comprehension, ma tra graffe e con chiave: valore prima del for.'
+soluzione = 'quadrati = {n: n ** 2 for n in nums}'
+
+[[esercizi]]
+id = 'd_filtra'
+parte = 1
+livello = 3
+argomento = 'Comprehension'
+titolo = 'Filtrare un dizionario'
+testo = 'Con una dict comprehension crea `promossi`: solo le coppie di `voti` con valore almeno `18`.'
+dati = ["voti = {'Ada': 30, 'Bo': 15, 'Cy': 18}", "voti = {'Bo': 10}", "voti = {'X': 17, 'Y': 25}"]
+controlla = ['promossi']
+richiede = 'dict comprehension'
+aiuto = 'Per avere insieme chiave e valore si scorre .items(): for nome, voto in voti.items().'
+soluzione = 'promossi = {nome: voto for nome, voto in voti.items() if voto >= 18}'
+sbagliate = ['promossi = {nome: voto for nome, voto in voti.items() if voto > 18}']
+
+# ---------- Più righe
+
+[[esercizi]]
+id = 'd_conta'
+parte = 2
+livello = 3
+argomento = 'Scorrere'
+titolo = 'Contare le lettere'
+testo = 'Crea `conteggi`, che associa a ogni lettera di `parola` quante volte compare.'
+dati = ["parola = 'banana'", "parola = ''", "parola = 'Anna'"]
+controlla = ['conteggi']
+aiuto = 'Parti da {} e a ogni lettera aumenta di uno conteggi.get(lettera, 0).'
+soluzione = '''
+conteggi = {}
+for c in parola:
+    conteggi[c] = conteggi.get(c, 0) + 1
+'''
+
+[[esercizi]]
+id = 'd_migliore'
+parte = 2
+livello = 4
+argomento = 'Scorrere'
+titolo = 'La chiave del massimo'
+testo = 'Metti in `migliore` la chiave di `punti` con il valore più alto. Non ci sono pari merito.'
+dati = ["punti = {'Ada': 7, 'Bo': 9, 'Cy': 4}", "punti = {'solo': 0}", "punti = {'z': -1, 'a': -5}"]
+controlla = ['migliore']
+aiuto = 'max accetta key=, proprio come sorted. In alternativa scorri .items() ricordando il massimo finora.'
+soluzione = 'migliore = max(punti, key=lambda nome: punti[nome])'
+sbagliate = ['migliore = max(punti)']
+
+[[esercizi]]
+id = 'd_annidato'
+parte = 2
+livello = 4
+argomento = 'Lettura'
+titolo = 'Dizionari annidati'
+testo = '`stazioni` associa a ogni città un dizionario di misure. Crea `caldo`: la lista delle città con `"temp"` maggiore di `soglia`, nell’ordine in cui compaiono.'
+dati = [
+  "stazioni = {'Bari': {'temp': 31, 'vento': 8}, 'Como': {'temp': 22, 'vento': 3}}\nsoglia = 25",
+  "stazioni = {}\nsoglia = 0",
+  "stazioni = {'B': {'temp': 5}, 'A': {'temp': 9}, 'C': {'temp': 4}}\nsoglia = 4",
+]
+controlla = ['caldo']
+aiuto = 'for citta, misure in stazioni.items(): qui misure è a sua volta un dizionario.'
+soluzione = '''
+caldo = []
+for citta, misure in stazioni.items():
+    if misure['temp'] > soglia:
+        caldo.append(citta)
+'''
+
+[[esercizi]]
+id = 'd_inverti'
+parte = 2
+livello = 5
+argomento = 'Modifica'
+titolo = 'Invertire chiavi e valori'
+testo = 'Crea `per_reparto`, che associa a ogni reparto la lista delle persone che ci lavorano. `reparti` associa a ogni persona il suo reparto.'
+dati = ["reparti = {'Ada': 'laser', 'Bo': 'ottica', 'Cy': 'laser'}", 'reparti = {}', "reparti = {'x': 'a', 'y': 'b'}"]
+controlla = ['per_reparto']
+aiuto = 'Prima di fare append la lista deve esistere: creala se il reparto non è ancora tra le chiavi.'
+soluzione = '''
+per_reparto = {}
+for persona, reparto in reparti.items():
+    if reparto not in per_reparto:
+        per_reparto[reparto] = []
+    per_reparto[reparto].append(persona)
+'''
+
+# ---------- Piccole funzioni
+
+[[esercizi]]
+id = 'df_unisci'
+parte = 3
+livello = 4
+argomento = 'Creazione'
+funzione = 'unisci(a, b)'
+testo = 'Scrivi `unisci(a, b)`, che restituisce un dizionario nuovo con le chiavi di entrambi. Se una chiave è in tutti e due, vale il valore di `b`. I dizionari ricevuti non devono cambiare.'
+chiamate = ["{'x': 1, 'y': 2}, {'y': 9, 'z': 3}", '{}, {}', "{'k': 1}, {}"]
+aiuto = 'Fai una copia di a, poi aggiornala con .update(b). Esiste anche a | b.'
+soluzione = '''
+def unisci(a, b):
+    nuovo = a.copy()
+    nuovo.update(b)
+    return nuovo
+'''
+sbagliate = ["def unisci(a, b):\n    a.update(b)\n    return a"]
+
+[[esercizi]]
+id = 'df_classifica'
+parte = 3
+livello = 4
+argomento = 'Scorrere'
+funzione = 'classifica(punti)'
+testo = 'Scrivi `classifica(punti)`, che restituisce la lista delle coppie (nome, valore) dal valore più alto al più basso.'
+chiamate = ["{'Ada': 7, 'Bo': 9, 'Cy': 4}", '{}', "{'a': 1, 'b': 1.5}"]
+parole = ['lambda']
+aiuto = '.items() dà le coppie, e sorted le ordina con key e reverse.'
+soluzione = '''
+def classifica(punti):
+    return sorted(punti.items(), key=lambda c: c[1], reverse=True)
+'''
+
+[[esercizi]]
+id = 'df_parole'
+parte = 3
+livello = 5
+argomento = 'Modifica'
+funzione = 'conta_parole(testo)'
+testo = 'Scrivi `conta_parole(testo)`, che restituisce quante volte compare ogni parola, senza distinguere maiuscole e minuscole. Le parole sono separate da spazi.'
+chiamate = ["'Il gatto e il cane'", "''", "'a A a b'"]
+aiuto = '.lower() rende minuscolo il testo, .split() lo divide in parole. Poi conti come con le lettere.'
+soluzione = '''
+def conta_parole(testo):
+    conteggi = {}
+    for parola in testo.lower().split():
+        conteggi[parola] = conteggi.get(parola, 0) + 1
+    return conteggi
+'''
+
+[[esercizi]]
+id = 'df_medie'
+parte = 3
+livello = 6
+argomento = 'Comprehension'
+funzione = 'medie(misure)'
+testo = 'Scrivi `medie(misure)`: riceve una lista di coppie (sensore, valore) e restituisce un dizionario con la media dei valori di ogni sensore.'
+chiamate = ["[('A', 2), ('B', 5), ('A', 4)]", '[]', "[('x', 1)]", "[('p', 0), ('p', 1), ('q', 3), ('p', 2)]"]
+aiuto = 'Due passaggi: raccogli i valori di ogni sensore in una lista, poi calcola le medie con una dict comprehension.'
+soluzione = '''
+def medie(misure):
+    gruppi = {}
+    for sensore, valore in misure:
+        gruppi.setdefault(sensore, []).append(valore)
+    return {s: sum(v) / len(v) for s, v in gruppi.items()}
+'''

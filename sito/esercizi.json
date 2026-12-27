@@ -1,0 +1,2225 @@
+{
+ "capitoli": [
+  {
+   "id": "liste",
+   "titolo": "Liste",
+   "ordine": 1,
+   "descrizione": "Creazione, slicing, metodi, ordinamento e comprehension.",
+   "argomenti": [
+    "Creazione",
+    "Indici e slicing",
+    "Metodi",
+    "Ordinamento",
+    "Comprehension",
+    "Cicli"
+   ],
+   "parti": [
+    {
+     "nome": "Una riga",
+     "descrizione": "La sintassi di base, un’istruzione alla volta."
+    },
+    {
+     "nome": "Più righe",
+     "descrizione": "Cicli, passaggi intermedi e combinazioni."
+    },
+    {
+     "nome": "Piccole funzioni",
+     "descrizione": "Con def e return, provate su più chiamate."
+    },
+    {
+     "nome": "Problemi",
+     "descrizione": "Funzioni in cui il procedimento va trovato, non solo scritto."
+    }
+   ],
+   "esercizi": [
+    {
+     "id": "crea",
+     "parte": 0,
+     "d": 1,
+     "arg": 0,
+     "titolo": "Lista letterale",
+     "testo": "Crea `spesa` con tre stringhe: pane, latte, uova, in quest’ordine.",
+     "dato": "",
+     "aiuto": "Quadre fuori, virgole in mezzo, ogni testo tra apici.",
+     "parole": [
+      "spesa",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       ""
+      ],
+      "solution": "spesa = ['pane', 'latte', 'uova']",
+      "check": [
+       "spesa"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "zeri",
+     "parte": 0,
+     "d": 1,
+     "arg": 0,
+     "titolo": "Lista di zeri",
+     "testo": "Crea `zeri`: una lista con `n` zeri, senza scriverli uno a uno.",
+     "dato": "n = 5",
+     "aiuto": "Una lista si può moltiplicare per un intero.",
+     "parole": [
+      "zeri",
+      "n",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "n = 5",
+       "n = 0",
+       "n = 12"
+      ],
+      "solution": "zeri = [0] * n",
+      "check": [
+       "zeri"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "range",
+     "parte": 0,
+     "d": 2,
+     "arg": 0,
+     "titolo": "Da range a lista",
+     "testo": "Crea la lista `pari` con i numeri pari da 0 a `n`, `n` compreso se è pari.",
+     "dato": "n = 10",
+     "aiuto": "range(inizio, fine, passo) esclude la fine. Per averne una lista passalo a list().",
+     "parole": [
+      "pari",
+      "n",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "n = 10",
+       "n = 7",
+       "n = 0"
+      ],
+      "solution": "pari = list(range(0, n + 1, 2))",
+      "check": [
+       "pari"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "estremi",
+     "parte": 0,
+     "d": 1,
+     "arg": 1,
+     "titolo": "Primo e ultimo",
+     "testo": "Metti in `primo` il primo elemento di `voti` e in `ultimo` l’ultimo.",
+     "dato": "voti = [24, 30, 18, 27]",
+     "aiuto": "Si conta da 0. Gli indici negativi partono dal fondo.",
+     "parole": [
+      "primo",
+      "ultimo",
+      "voti",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "voti = [24, 30, 18, 27]",
+       "voti = [21]",
+       "voti = [19, 28]"
+      ],
+      "solution": "primo = voti[0]\nultimo = voti[-1]\n",
+      "check": [
+       "primo",
+       "ultimo"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "fette",
+     "parte": 0,
+     "d": 1,
+     "arg": 1,
+     "titolo": "Primi e ultimi elementi",
+     "testo": "Metti in `testa` i primi tre elementi di `dati` e in `coda` gli ultimi due.",
+     "dato": "dati = [3, 1, 4, 1, 5, 9]",
+     "aiuto": "lista[inizio:fine], con la fine esclusa. Un estremo omesso significa “fino in fondo”.",
+     "parole": [
+      "testa",
+      "coda",
+      "dati",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "dati = [3, 1, 4, 1, 5, 9]",
+       "dati = [10, 20, 30]",
+       "dati = [7, 8, 9, 0]"
+      ],
+      "solution": "testa = dati[:3]\ncoda = dati[-2:]\n",
+      "check": [
+       "testa",
+       "coda"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "passo",
+     "parte": 0,
+     "d": 2,
+     "arg": 1,
+     "titolo": "Slicing con passo",
+     "testo": "Da `dati` ricava `alterni` (un elemento sì e uno no, dal primo) e `rovescio` (al contrario). `dati` non deve cambiare.",
+     "dato": "dati = [1, 2, 3, 4, 5]",
+     "aiuto": "Il terzo numero dello slice è il passo, e può essere negativo.",
+     "parole": [
+      "alterni",
+      "rovescio",
+      "dati",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "dati = [1, 2, 3, 4, 5]",
+       "dati = ['a', 'b']",
+       "dati = [9, 8, 7, 6]"
+      ],
+      "solution": "alterni = dati[::2]\nrovescio = dati[::-1]\n",
+      "check": [
+       "alterni",
+       "rovescio",
+       "dati"
+      ],
+      "inplace": [],
+      "keep": [
+       "dati"
+      ],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "aggiungi",
+     "parte": 0,
+     "d": 1,
+     "arg": 2,
+     "titolo": "In fondo e in testa",
+     "testo": "Aggiungi `100` in fondo a `coda` e `0` all’inizio, modificando la lista.",
+     "dato": "coda = [5, 6]",
+     "aiuto": ".append(x) mette in fondo. .insert(posizione, x) dove vuoi.",
+     "parole": [
+      "coda",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "coda = [5, 6]",
+       "coda = []",
+       "coda = [1, 2, 3]"
+      ],
+      "solution": "coda.append(100)\ncoda.insert(0, 0)\n",
+      "check": [
+       "coda"
+      ],
+      "inplace": [
+       "coda"
+      ],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "togli",
+     "parte": 0,
+     "d": 2,
+     "arg": 2,
+     "titolo": "Togliere elementi",
+     "testo": "Elimina da `pila` la prima `\"x\"`. Poi togli l’ultimo elemento rimasto e salvalo in `preso`.",
+     "dato": "pila = ['a', 'x', 'b', 'c']",
+     "aiuto": ".remove(valore) cerca il valore. .pop() toglie l’ultimo e lo restituisce.",
+     "parole": [
+      "pila",
+      "preso",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "pila = ['a', 'x', 'b', 'c']",
+       "pila = ['x', 'z']",
+       "pila = ['q', 'x', 'x']"
+      ],
+      "solution": "pila.remove('x')\npreso = pila.pop()\n",
+      "check": [
+       "pila",
+       "preso"
+      ],
+      "inplace": [
+       "pila"
+      ],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "cerca",
+     "parte": 0,
+     "d": 2,
+     "arg": 2,
+     "titolo": "Contare e trovare",
+     "testo": "Metti in `quanti` quante volte `30` compare in `voti` e in `dove` la posizione della prima volta.",
+     "dato": "voti = [24, 30, 18, 30]",
+     "aiuto": "Sono due metodi: .count(x) e .index(x).",
+     "parole": [
+      "quanti",
+      "dove",
+      "voti",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "voti = [24, 30, 18, 30]",
+       "voti = [30]",
+       "voti = [18, 19, 30, 30, 30]"
+      ],
+      "solution": "quanti = voti.count(30)\ndove = voti.index(30)\n",
+      "check": [
+       "quanti",
+       "dove"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "sorted",
+     "parte": 0,
+     "d": 2,
+     "arg": 3,
+     "titolo": "Copia ordinata",
+     "testo": "Crea `classifica` con i `punti` dal più alto al più basso. `punti` deve restare com’è.",
+     "dato": "punti = [40, 95, 60]",
+     "aiuto": "sorted(...) restituisce una lista nuova. Per l’ordine inverso c’è reverse=True.",
+     "parole": [
+      "classifica",
+      "punti",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "punti = [40, 95, 60]",
+       "punti = [1, 2, 3, 3]",
+       "punti = []"
+      ],
+      "solution": "classifica = sorted(punti, reverse=True)",
+      "check": [
+       "classifica",
+       "punti"
+      ],
+      "inplace": [],
+      "keep": [
+       "punti"
+      ],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "sort",
+     "parte": 0,
+     "d": 1,
+     "arg": 3,
+     "titolo": "Ordinare sul posto",
+     "testo": "Ordina `tempi` dal più piccolo al più grande modificando proprio quella lista.",
+     "dato": "tempi = [9.8, 9.2, 10.1]",
+     "aiuto": "Il metodo .sort() lavora sul posto e restituisce None, quindi non serve =.",
+     "parole": [
+      "tempi",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "tempi = [9.8, 9.2, 10.1]",
+       "tempi = [3, 1, 2]",
+       "tempi = [5, 5, 1]"
+      ],
+      "solution": "tempi.sort()",
+      "check": [
+       "tempi"
+      ],
+      "inplace": [
+       "tempi"
+      ],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "key",
+     "parte": 0,
+     "d": 3,
+     "arg": 3,
+     "titolo": "Ordinare per una chiave",
+     "testo": "`esami` contiene coppie (nome, voto). Crea `ordinati`, dal voto più alto al più basso.",
+     "dato": "esami = [('Fisica', 27), ('Analisi', 24), ('Lab', 30)]",
+     "aiuto": "key= vuole una funzione che, data una coppia, restituisce il valore da confrontare: lambda e: e[1].",
+     "parole": [
+      "ordinati",
+      "esami",
+      "lambda ",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "esami = [('Fisica', 27), ('Analisi', 24), ('Lab', 30)]",
+       "esami = [('A', 18), ('B', 19)]",
+       "esami = [('Z', 30), ('Y', 21), ('X', 25)]"
+      ],
+      "solution": "ordinati = sorted(esami, key=lambda e: e[1], reverse=True)",
+      "check": [
+       "ordinati"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "quadrati",
+     "parte": 0,
+     "d": 2,
+     "arg": 4,
+     "titolo": "Trasformare",
+     "testo": "Con una list comprehension crea `quadrati`: il quadrato di ogni elemento di `nums`.",
+     "dato": "nums = [1, 2, 3, 4]",
+     "aiuto": "[espressione for x in lista]. La potenza si scrive **.",
+     "parole": [
+      "quadrati",
+      "nums",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "nums = [1, 2, 3, 4]",
+       "nums = []",
+       "nums = [-3, 10]"
+      ],
+      "solution": "quadrati = [x ** 2 for x in nums]",
+      "check": [
+       "quadrati"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": "ListComp",
+      "fun": null
+     }
+    },
+    {
+     "id": "filtra",
+     "parte": 0,
+     "d": 2,
+     "arg": 4,
+     "titolo": "Filtrare",
+     "testo": "Con una list comprehension crea `valide`: solo le `misure` maggiori di zero.",
+     "dato": "misure = [2.5, -1, 0, 3.1]",
+     "aiuto": "La condizione che filtra va in fondo: [x for x in lista if ...].",
+     "parole": [
+      "valide",
+      "misure",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "misure = [2.5, -1, 0, 3.1]",
+       "misure = [-1, -2]",
+       "misure = [4, 0, 6]"
+      ],
+      "solution": "valide = [x for x in misure if x > 0]",
+      "check": [
+       "valide"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": "ListComp",
+      "fun": null
+     }
+    },
+    {
+     "id": "taglia",
+     "parte": 0,
+     "d": 3,
+     "arg": 4,
+     "titolo": "Scegliere il valore",
+     "testo": "Con una list comprehension crea `pulite`: come `misure`, ma con `0` al posto di ogni valore negativo.",
+     "dato": "misure = [3, -2, 5, -7]",
+     "aiuto": "Quando serve anche else, la scelta va prima del for: [a if cond else b for x in lista].",
+     "parole": [
+      "pulite",
+      "misure",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "misure = [3, -2, 5, -7]",
+       "misure = [-1]",
+       "misure = [0, 1, 2]"
+      ],
+      "solution": "pulite = [x if x >= 0 else 0 for x in misure]",
+      "check": [
+       "pulite"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": "ListComp",
+      "fun": null
+     }
+    },
+    {
+     "id": "cumulata",
+     "parte": 1,
+     "d": 3,
+     "arg": 5,
+     "titolo": "Somme parziali",
+     "testo": "Crea `cumulata`: in ogni posizione, la somma degli elementi di `passi` fino a quel punto.",
+     "dato": "passi = [2, 3, 5]",
+     "aiuto": "Parti da un totale a 0 e una lista vuota. A ogni giro aggiorna il totale e aggiungilo in fondo.",
+     "parole": [
+      "cumulata",
+      "passi",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "passi = [2, 3, 5]",
+       "passi = []",
+       "passi = [1, -1, 4, 0]"
+      ],
+      "solution": "cumulata = []\ntotale = 0\nfor x in passi:\n    totale += x\n    cumulata.append(totale)\n",
+      "check": [
+       "cumulata"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "scambia",
+     "parte": 1,
+     "d": 3,
+     "arg": 1,
+     "titolo": "Scambiare due elementi",
+     "testo": "Scambia il primo e l’ultimo elemento di `v`, modificando la lista.",
+     "dato": "v = [1, 2, 3, 4]",
+     "aiuto": "Python assegna due valori insieme: a, b = b, a.",
+     "parole": [
+      "v",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "v = [1, 2, 3, 4]",
+       "v = [7, 8]",
+       "v = [5]"
+      ],
+      "solution": "v[0], v[-1] = v[-1], v[0]",
+      "check": [
+       "v"
+      ],
+      "inplace": [
+       "v"
+      ],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "separa",
+     "parte": 1,
+     "d": 3,
+     "arg": 5,
+     "titolo": "Dividere in due liste",
+     "testo": "Dividi `nums` in due liste, `pari` e `dispari`, mantenendo l’ordine.",
+     "dato": "nums = [3, 8, 5, 2]",
+     "aiuto": "x % 2 è il resto della divisione per 2.",
+     "parole": [
+      "pari",
+      "dispari",
+      "nums",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "nums = [3, 8, 5, 2]",
+       "nums = [1, 1]",
+       "nums = [0, -3, 4]"
+      ],
+      "solution": "pari = []\ndispari = []\nfor x in nums:\n    if x % 2 == 0:\n        pari.append(x)\n    else:\n        dispari.append(x)\n",
+      "check": [
+       "pari",
+       "dispari"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "posizioni",
+     "parte": 1,
+     "d": 4,
+     "arg": 5,
+     "titolo": "Indici che superano una soglia",
+     "testo": "Crea `picchi` con gli indici, non i valori, degli elementi di `segnale` maggiori di `soglia`.",
+     "dato": "segnale = [0.2, 1.5, 0.9, 2.1]\nsoglia = 1",
+     "aiuto": "for i, x in enumerate(lista) dà insieme indice e valore.",
+     "parole": [
+      "picchi",
+      "segnale",
+      "soglia",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "segnale = [0.2, 1.5, 0.9, 2.1]\nsoglia = 1",
+       "segnale = [1, 1]\nsoglia = 1",
+       "segnale = [5, 0, 5, 5]\nsoglia = 2"
+      ],
+      "solution": "picchi = []\nfor i, x in enumerate(segnale):\n    if x > soglia:\n        picchi.append(i)\n",
+      "check": [
+       "picchi"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "unici",
+     "parte": 1,
+     "d": 3,
+     "arg": 2,
+     "titolo": "Togliere i ripetuti",
+     "testo": "Crea `unici` con gli elementi di `dati` senza ripetizioni, nell’ordine in cui compaiono.",
+     "dato": "dati = [3, 1, 3, 2, 1]",
+     "aiuto": "Aggiungi un elemento solo se non è già in unici: if x not in unici.",
+     "parole": [
+      "unici",
+      "dati",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "dati = [3, 1, 3, 2, 1]",
+       "dati = []",
+       "dati = ['b', 'a', 'b']"
+      ],
+      "solution": "unici = []\nfor x in dati:\n    if x not in unici:\n        unici.append(x)\n",
+      "check": [
+       "unici"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "griglia",
+     "parte": 1,
+     "d": 4,
+     "arg": 0,
+     "titolo": "Lista di liste",
+     "testo": "Crea `griglia` con `righe` righe e `colonne` colonne di zeri. Poi metti `1` nella prima cella della prima riga: le altre righe non devono cambiare.",
+     "dato": "righe = 2\ncolonne = 3",
+     "aiuto": "[[0] * colonne] * righe ripete la stessa riga: modificandone una cambiano tutte. Creane una nuova a ogni giro.",
+     "parole": [
+      "griglia",
+      "righe",
+      "colonne",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "righe = 2\ncolonne = 3",
+       "righe = 1\ncolonne = 1",
+       "righe = 3\ncolonne = 2"
+      ],
+      "solution": "griglia = [[0] * colonne for _ in range(righe)]\ngriglia[0][0] = 1\n",
+      "check": [
+       "griglia"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "differenze",
+     "parte": 1,
+     "d": 4,
+     "arg": 4,
+     "titolo": "Differenze consecutive",
+     "testo": "Crea `intervalli` con la differenza tra ogni elemento di `tempi` e quello precedente.",
+     "dato": "tempi = [0, 2, 5, 9]",
+     "aiuto": "zip(tempi, tempi[1:]) accoppia ogni elemento con il successivo.",
+     "parole": [
+      "intervalli",
+      "tempi",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "tempi = [0, 2, 5, 9]",
+       "tempi = [4]",
+       "tempi = [10, 7, 7]"
+      ],
+      "solution": "intervalli = [b - a for a, b in zip(tempi, tempi[1:])]",
+      "check": [
+       "intervalli"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "troncata",
+     "parte": 1,
+     "d": 4,
+     "arg": 3,
+     "titolo": "Media senza gli estremi",
+     "testo": "Metti in `media` la media di `misure` dopo aver scartato una volta il valore più basso e una volta il più alto. `misure` non deve cambiare.",
+     "dato": "misure = [9.8, 9.7, 12.0, 9.9]",
+     "aiuto": "Una copia ordinata ha gli estremi in prima e ultima posizione. Poi sum(...) / len(...).",
+     "parole": [
+      "media",
+      "misure",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "misure = [9.8, 9.7, 12.0, 9.9]",
+       "misure = [1, 2, 3]",
+       "misure = [5, 5, 5, 1, 9]"
+      ],
+      "solution": "centrali = sorted(misure)[1:-1]\nmedia = sum(centrali) / len(centrali)\n",
+      "check": [
+       "media",
+       "misure"
+      ],
+      "inplace": [],
+      "keep": [
+       "misure"
+      ],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "podio",
+     "parte": 1,
+     "d": 4,
+     "arg": 3,
+     "titolo": "I primi tre nomi",
+     "testo": "`gara` contiene coppie (nome, punti). Crea `podio` con i soli nomi dei tre punteggi più alti, dal primo al terzo.",
+     "dato": "gara = [('Ada', 7), ('Bo', 9), ('Cy', 4), ('Di', 8)]",
+     "aiuto": "Tre passaggi: ordina con key e reverse, prendi i primi tre, estrai il nome.",
+     "parole": [
+      "podio",
+      "gara",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "gara = [('Ada', 7), ('Bo', 9), ('Cy', 4), ('Di', 8)]",
+       "gara = [('X', 1), ('Y', 2), ('Z', 3)]",
+       "gara = [('A', 5), ('B', 1), ('C', 6), ('D', 2), ('E', 9)]"
+      ],
+      "solution": "ordinati = sorted(gara, key=lambda c: c[1], reverse=True)\npodio = [nome for nome, punti in ordinati[:3]]\n",
+      "check": [
+       "podio"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "f_media",
+     "parte": 2,
+     "d": 3,
+     "arg": 5,
+     "titolo": "media(valori)",
+     "testo": "Scrivi `media(valori)`, che restituisce la media di una lista di numeri. Se la lista è vuota restituisce `None`.",
+     "dato": "media([2, 4, 9])  # 5.0",
+     "aiuto": "Una lista vuota conta come falsa: if not valori. Poi return sum(valori) / len(valori).",
+     "parole": [
+      "def ",
+      "return ",
+      "media",
+      "valori",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[2, 4, 9]",
+       "[]",
+       "[1.5]",
+       "[0, 0, 3, 1]"
+      ],
+      "solution": "def media(valori):\n    if not valori:\n        return None\n    return sum(valori) / len(valori)\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "media"
+     }
+    },
+    {
+     "id": "f_conta",
+     "parte": 2,
+     "d": 3,
+     "arg": 4,
+     "titolo": "conta_sopra(valori, soglia)",
+     "testo": "Scrivi `conta_sopra(valori, soglia)`, che restituisce quanti elementi sono maggiori di `soglia`.",
+     "dato": "conta_sopra([18, 25, 30, 22], 22)  # 2",
+     "aiuto": "Filtra con una comprehension e conta con len().",
+     "parole": [
+      "def ",
+      "return ",
+      "conta_sopra",
+      "valori",
+      "soglia",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[18, 25, 30, 22], 22",
+       "[], 0",
+       "[1, 1, 1], 0",
+       "[-5, 2], 2"
+      ],
+      "solution": "def conta_sopra(valori, soglia):\n    return len([x for x in valori if x > soglia])\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "conta_sopra"
+     }
+    },
+    {
+     "id": "f_ruota",
+     "parte": 2,
+     "d": 4,
+     "arg": 1,
+     "titolo": "ruota(lista, k)",
+     "testo": "Scrivi `ruota(lista, k)`, che restituisce una lista nuova con i primi `k` elementi spostati in fondo. `k` va da 0 alla lunghezza della lista.",
+     "dato": "ruota([1, 2, 3, 4], 1)  # [2, 3, 4, 1]",
+     "aiuto": "Due slice uniti con +.",
+     "parole": [
+      "def ",
+      "return ",
+      "ruota",
+      "lista",
+      "k",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[1, 2, 3, 4], 1",
+       "['a', 'b', 'c'], 2",
+       "[1, 2], 0",
+       "[1, 2], 2"
+      ],
+      "solution": "def ruota(lista, k):\n    return lista[k:] + lista[:k]\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "ruota"
+     }
+    },
+    {
+     "id": "f_ultimi",
+     "parte": 2,
+     "d": 4,
+     "arg": 1,
+     "titolo": "ultimi(lista, n)",
+     "testo": "Scrivi `ultimi(lista, n)`, che restituisce gli ultimi `n` elementi. Con `n` uguale a 0 restituisce una lista vuota. `n` non supera la lunghezza.",
+     "dato": "ultimi([1, 2, 3, 4], 2)  # [3, 4]",
+     "aiuto": "Attenzione: -0 è 0, quindi lista[-0:] è tutta la lista. Calcola l’indice di partenza con len(lista) - n.",
+     "parole": [
+      "def ",
+      "return ",
+      "ultimi",
+      "lista",
+      "n",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[1, 2, 3, 4], 2",
+       "[1, 2, 3], 0",
+       "[1, 2, 3], 3",
+       "['x'], 1"
+      ],
+      "solution": "def ultimi(lista, n):\n    return lista[len(lista) - n:]\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "ultimi"
+     }
+    },
+    {
+     "id": "f_inserisci",
+     "parte": 2,
+     "d": 4,
+     "arg": 2,
+     "titolo": "inserisci(ordinata, x)",
+     "testo": "Scrivi `inserisci(ordinata, x)`, che restituisce una lista nuova, ancora ordinata, con `x` in più. La lista ricevuta non deve cambiare.",
+     "dato": "inserisci([1, 4, 9], 5)  # [1, 4, 5, 9]",
+     "aiuto": "Copia la lista, aggiungi x alla copia, riordina la copia e restituiscila.",
+     "parole": [
+      "def ",
+      "return ",
+      "inserisci",
+      "ordinata",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[1, 4, 9], 5",
+       "[], 3",
+       "[1, 2], 0",
+       "[1, 2, 2], 2"
+      ],
+      "solution": "def inserisci(ordinata, x):\n    nuova = ordinata.copy()\n    nuova.append(x)\n    nuova.sort()\n    return nuova\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "inserisci"
+     }
+    },
+    {
+     "id": "f_normalizza",
+     "parte": 2,
+     "d": 4,
+     "arg": 4,
+     "titolo": "normalizza(valori)",
+     "testo": "Scrivi `normalizza(valori)`, che restituisce una lista nuova con ogni valore diviso per il massimo. Il massimo è sempre positivo.",
+     "dato": "normalizza([1, 2, 4])  # [0.25, 0.5, 1.0]",
+     "aiuto": "Calcola max(valori) una volta sola, prima della comprehension.",
+     "parole": [
+      "def ",
+      "return ",
+      "normalizza",
+      "valori",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[1, 2, 4]",
+       "[5]",
+       "[0, 3, -3, 6]"
+      ],
+      "solution": "def normalizza(valori):\n    m = max(valori)\n    return [x / m for x in valori]\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "normalizza"
+     }
+    },
+    {
+     "id": "f_mediana",
+     "parte": 2,
+     "d": 5,
+     "arg": 3,
+     "titolo": "mediana(valori)",
+     "testo": "Scrivi `mediana(valori)`: il valore centrale dei dati ordinati o, se sono in numero pari, la media dei due centrali. La lista ricevuta non deve cambiare.",
+     "dato": "mediana([5, 1, 3])  # 3",
+     "aiuto": "n // 2 è la divisione intera. Con n pari i due centrali sono in posizione n // 2 - 1 e n // 2.",
+     "parole": [
+      "def ",
+      "return ",
+      "mediana",
+      "valori",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[5, 1, 3]",
+       "[4, 1, 3, 2]",
+       "[7]",
+       "[10, 2]"
+      ],
+      "solution": "def mediana(valori):\n    v = sorted(valori)\n    n = len(v)\n    m = n // 2\n    if n % 2 == 1:\n        return v[m]\n    return (v[m - 1] + v[m]) / 2\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "mediana"
+     }
+    },
+    {
+     "id": "f_blocchi",
+     "parte": 2,
+     "d": 5,
+     "arg": 1,
+     "titolo": "blocchi(lista, n)",
+     "testo": "Scrivi `blocchi(lista, n)`, che divide la lista in pezzi lunghi `n`. L’ultimo può essere più corto.",
+     "dato": "blocchi([1, 2, 3, 4, 5], 2)  # [[1, 2], [3, 4], [5]]",
+     "aiuto": "range(0, len(lista), n) dà gli indici di partenza dei pezzi.",
+     "parole": [
+      "def ",
+      "return ",
+      "blocchi",
+      "lista",
+      "n",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[1, 2, 3, 4, 5], 2",
+       "[], 3",
+       "[1, 2, 3], 3",
+       "[1, 2, 3], 1"
+      ],
+      "solution": "def blocchi(lista, n):\n    return [lista[i:i + n] for i in range(0, len(lista), n)]\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "blocchi"
+     }
+    },
+    {
+     "id": "f_appiattisci",
+     "parte": 2,
+     "d": 5,
+     "arg": 4,
+     "titolo": "appiattisci(matrice)",
+     "testo": "Scrivi `appiattisci(matrice)`, che da una lista di liste restituisce una lista sola con tutti gli elementi.",
+     "dato": "appiattisci([[1, 2], [3], [4, 5]])  # [1, 2, 3, 4, 5]",
+     "aiuto": "I due for si scrivono nell’ordine dei cicli annidati: prima le righe, poi gli elementi.",
+     "parole": [
+      "def ",
+      "return ",
+      "appiattisci",
+      "matrice",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[[1, 2], [3], [4, 5]]",
+       "[]",
+       "[['a'], [], ['b']]"
+      ],
+      "solution": "def appiattisci(matrice):\n    return [x for riga in matrice for x in riga]\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "appiattisci"
+     }
+    },
+    {
+     "id": "f_trasposta",
+     "parte": 2,
+     "d": 5,
+     "arg": 0,
+     "titolo": "trasposta(matrice)",
+     "testo": "Scrivi `trasposta(matrice)`, che scambia righe e colonne e restituisce una lista di liste. Le righe hanno tutte la stessa lunghezza.",
+     "dato": "trasposta([[1, 2, 3], [4, 5, 6]])  # [[1, 4], [2, 5], [3, 6]]",
+     "aiuto": "La colonna j è [riga[j] for riga in matrice]. Serve una lista di queste, una per ogni j.",
+     "parole": [
+      "def ",
+      "return ",
+      "trasposta",
+      "matrice",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[[1, 2, 3], [4, 5, 6]]",
+       "[[7]]",
+       "[[1], [2]]"
+      ],
+      "solution": "def trasposta(matrice):\n    return [[riga[j] for riga in matrice] for j in range(len(matrice[0]))]\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "trasposta"
+     }
+    },
+    {
+     "id": "f_mobile",
+     "parte": 2,
+     "d": 5,
+     "arg": 5,
+     "titolo": "media_mobile(valori, n)",
+     "testo": "Scrivi `media_mobile(valori, n)`, che restituisce la media di ogni gruppo di `n` elementi consecutivi.",
+     "dato": "media_mobile([1, 2, 3, 6], 2)  # [1.5, 2.5, 4.5]",
+     "aiuto": "I gruppi sono len(valori) - n + 1. Quello che parte da i è valori[i:i + n].",
+     "parole": [
+      "def ",
+      "return ",
+      "media_mobile",
+      "valori",
+      "n",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[1, 2, 3, 6], 2",
+       "[4, 4, 4], 3",
+       "[1, 5], 1",
+       "[3, 0, 0, 9, 3], 3"
+      ],
+      "solution": "def media_mobile(valori, n):\n    medie = []\n    for i in range(len(valori) - n + 1):\n        medie.append(sum(valori[i:i + n]) / n)\n    return medie\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "media_mobile"
+     }
+    },
+    {
+     "id": "g_massimo",
+     "parte": 3,
+     "d": 4,
+     "arg": 1,
+     "titolo": "indice_massimo(valori)",
+     "testo": "Scrivi `indice_massimo(valori)`, che restituisce la posizione del valore più grande. Se compare più volte, vale la prima. La lista non è mai vuota.",
+     "dato": "indice_massimo([3, 9, 2, 9])  # 1",
+     "aiuto": "max(valori) dà il valore. Un metodo delle liste ne dà la posizione.",
+     "parole": [
+      "def ",
+      "return ",
+      "indice_massimo",
+      "valori",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[3, 9, 2, 9]",
+       "[5]",
+       "[-4, -1, -7]"
+      ],
+      "solution": "def indice_massimo(valori):\n    return valori.index(max(valori))\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "indice_massimo"
+     }
+    },
+    {
+     "id": "g_varianza",
+     "parte": 3,
+     "d": 4,
+     "arg": 4,
+     "titolo": "varianza(valori)",
+     "testo": "Scrivi `varianza(valori)`, che restituisce la media dei quadrati degli scarti dalla media (si divide per il numero di valori).",
+     "dato": "varianza([2, 4, 6])  # 2.6666666666666665",
+     "aiuto": "Calcola prima la media, poi somma (x - m) ** 2 su tutti i valori e dividi per len(valori).",
+     "parole": [
+      "def ",
+      "return ",
+      "varianza",
+      "valori",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[2, 4, 6]",
+       "[5, 5]",
+       "[1]",
+       "[0, 1, 4, 7]"
+      ],
+      "solution": "def varianza(valori):\n    m = sum(valori) / len(valori)\n    return sum([(x - m) ** 2 for x in valori]) / len(valori)\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "varianza"
+     }
+    },
+    {
+     "id": "g_derivata",
+     "parte": 3,
+     "d": 5,
+     "arg": 5,
+     "titolo": "derivata(x, y)",
+     "testo": "Scrivi `derivata(x, y)`, che restituisce i rapporti incrementali: per ogni coppia di punti consecutivi, la variazione di `y` divisa per quella di `x`.",
+     "dato": "derivata([0, 1, 3], [0, 2, 8])  # [2.0, 3.0]",
+     "aiuto": "Con n punti i rapporti sono n - 1. Scorri gli indici da 0 a len(x) - 2.",
+     "parole": [
+      "def ",
+      "return ",
+      "derivata",
+      "x",
+      "y",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[0, 1, 3], [0, 2, 8]",
+       "[0, 2], [5, 5]",
+       "[1, 2, 4, 5], [1, 4, 0, 2]"
+      ],
+      "solution": "def derivata(x, y):\n    return [(y[i + 1] - y[i]) / (x[i + 1] - x[i]) for i in range(len(x) - 1)]\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "derivata"
+     }
+    },
+    {
+     "id": "g_picchi",
+     "parte": 3,
+     "d": 5,
+     "arg": 5,
+     "titolo": "massimi_locali(valori)",
+     "testo": "Scrivi `massimi_locali(valori)`, che restituisce gli indici degli elementi maggiori sia del precedente sia del successivo. Il primo e l’ultimo non contano.",
+     "dato": "massimi_locali([1, 3, 2, 5, 4])  # [1, 3]",
+     "aiuto": "Scorri gli indici da 1 a len(valori) - 2 e confronta ogni elemento con i due vicini.",
+     "parole": [
+      "def ",
+      "return ",
+      "massimi_locali",
+      "valori",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[1, 3, 2, 5, 4]",
+       "[1, 2, 3]",
+       "[2, 2, 2]",
+       "[0, 9, 0, 9, 9, 0]"
+      ],
+      "solution": "def massimi_locali(valori):\n    return [i for i in range(1, len(valori) - 1) if valori[i - 1] < valori[i] > valori[i + 1]]\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "massimi_locali"
+     }
+    },
+    {
+     "id": "g_comuni",
+     "parte": 3,
+     "d": 5,
+     "arg": 2,
+     "titolo": "comuni(a, b)",
+     "testo": "Scrivi `comuni(a, b)`, che restituisce gli elementi presenti in entrambe le liste, senza ripetizioni e nell’ordine di `a`.",
+     "dato": "comuni([3, 1, 3, 2], [2, 3])  # [3, 2]",
+     "aiuto": "Due condizioni insieme: x è in b, e x non è già nel risultato.",
+     "parole": [
+      "def ",
+      "return ",
+      "comuni",
+      "a",
+      "b",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[3, 1, 3, 2], [2, 3]",
+       "[1, 2], [3]",
+       "[], [1]",
+       "['x', 'y', 'x'], ['x', 'x']"
+      ],
+      "solution": "def comuni(a, b):\n    trovati = []\n    for x in a:\n        if x in b and x not in trovati:\n            trovati.append(x)\n    return trovati\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "comuni"
+     }
+    },
+    {
+     "id": "g_codifica",
+     "parte": 3,
+     "d": 6,
+     "arg": 5,
+     "titolo": "codifica(lista)",
+     "testo": "Scrivi `codifica(lista)`, che riassume gli elementi uguali consecutivi in coppie (valore, quante volte).",
+     "dato": "codifica(['a', 'a', 'b', 'a'])  # [('a', 2), ('b', 1), ('a', 1)]",
+     "aiuto": "Tieni il risultato in una lista. Se x è uguale al valore dell’ultima coppia, sostituiscila con una che conta uno in più; altrimenti aggiungi (x, 1).",
+     "parole": [
+      "def ",
+      "return ",
+      "codifica",
+      "lista",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "['a', 'a', 'b', 'a']",
+       "[]",
+       "[7, 7, 7]",
+       "[1, 2, 2, 3]"
+      ],
+      "solution": "def codifica(lista):\n    coppie = []\n    for x in lista:\n        if coppie and coppie[-1][0] == x:\n            coppie[-1] = (x, coppie[-1][1] + 1)\n        else:\n            coppie.append((x, 1))\n    return coppie\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "codifica"
+     }
+    },
+    {
+     "id": "g_istogramma",
+     "parte": 3,
+     "d": 6,
+     "arg": 0,
+     "titolo": "istogramma(valori, estremi)",
+     "testo": "Scrivi `istogramma(valori, estremi)`, che conta quanti valori cadono in ogni intervallo tra estremi consecutivi. L’estremo sinistro è incluso, il destro escluso; chi è fuori non si conta.",
+     "dato": "istogramma([1, 2, 2, 5, 9], [0, 2, 4, 8])  # [1, 2, 1]",
+     "aiuto": "Con n estremi gli intervalli sono n - 1. Per ciascuno conta i valori con basso <= v < alto.",
+     "parole": [
+      "def ",
+      "return ",
+      "istogramma",
+      "valori",
+      "estremi",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[1, 2, 2, 5, 9], [0, 2, 4, 8]",
+       "[], [0, 1]",
+       "[0, 1, 2, 3], [0, 1, 3]"
+      ],
+      "solution": "def istogramma(valori, estremi):\n    conteggi = []\n    for basso, alto in zip(estremi, estremi[1:]):\n        conteggi.append(len([v for v in valori if basso <= v < alto]))\n    return conteggi\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "istogramma"
+     }
+    },
+    {
+     "id": "g_crescente",
+     "parte": 3,
+     "d": 6,
+     "arg": 1,
+     "titolo": "tratto_crescente(valori)",
+     "testo": "Scrivi `tratto_crescente(valori)`, che restituisce il tratto consecutivo più lungo in cui ogni valore è maggiore del precedente. A parità di lunghezza vale il primo.",
+     "dato": "tratto_crescente([5, 1, 2, 4, 3, 6])  # [1, 2, 4]",
+     "aiuto": "Tieni due liste: il tratto in corso e il migliore finora. Quando la crescita si interrompe, il tratto in corso riparte da [x].",
+     "parole": [
+      "def ",
+      "return ",
+      "tratto_crescente",
+      "valori",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[5, 1, 2, 4, 3, 6]",
+       "[]",
+       "[3, 2, 1]",
+       "[1, 2, 1, 2]",
+       "[4, 1, 2, 3]"
+      ],
+      "solution": "def tratto_crescente(valori):\n    migliore = []\n    tratto = []\n    for x in valori:\n        if tratto and x > tratto[-1]:\n            tratto = tratto + [x]\n        else:\n            tratto = [x]\n        if len(tratto) > len(migliore):\n            migliore = tratto\n    return migliore\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "tratto_crescente"
+     }
+    },
+    {
+     "id": "g_frequenza",
+     "parte": 3,
+     "d": 6,
+     "arg": 3,
+     "titolo": "per_frequenza(lista)",
+     "testo": "Scrivi `per_frequenza(lista)`, che restituisce gli elementi senza ripetizioni, dal più al meno frequente. A parità di frequenza resta l’ordine in cui compaiono.",
+     "dato": "per_frequenza(['b', 'a', 'c', 'a'])  # ['a', 'b', 'c']",
+     "aiuto": "Prima ricava gli elementi unici in ordine, poi ordinali con key: lista.count. L’ordinamento di Python mantiene l’ordine dei pari merito, anche con reverse=True.",
+     "parole": [
+      "def ",
+      "return ",
+      "per_frequenza",
+      "lista",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "['b', 'a', 'c', 'a']",
+       "[]",
+       "[3, 1, 1, 3, 2]"
+      ],
+      "solution": "def per_frequenza(lista):\n    unici = []\n    for x in lista:\n        if x not in unici:\n            unici.append(x)\n    return sorted(unici, key=lista.count, reverse=True)\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "per_frequenza"
+     }
+    },
+    {
+     "id": "g_prodotto",
+     "parte": 3,
+     "d": 6,
+     "arg": 4,
+     "titolo": "prodotto(a, b)",
+     "testo": "Scrivi `prodotto(a, b)`, che restituisce il prodotto tra due matrici, date come liste di righe. Le dimensioni sono sempre compatibili.",
+     "dato": "prodotto([[1, 2], [3, 4]], [[5, 6], [7, 8]])  # [[19, 22], [43, 50]]",
+     "aiuto": "L’elemento (i, j) è la somma di a[i][k] * b[k][j] su tutti i k.",
+     "parole": [
+      "def ",
+      "return ",
+      "prodotto",
+      "a",
+      "b",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[[1, 2], [3, 4]], [[5, 6], [7, 8]]",
+       "[[2]], [[3]]",
+       "[[1, 0, 2]], [[1], [2], [3]]"
+      ],
+      "solution": "def prodotto(a, b):\n    return [[sum([r[k] * b[k][j] for k in range(len(b))]) for j in range(len(b[0]))] for r in a]\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "prodotto"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dizionari",
+   "titolo": "Dizionari",
+   "ordine": 2,
+   "descrizione": "Chiavi e valori: leggere, modificare, scorrere, contare e raggruppare.",
+   "argomenti": [
+    "Creazione",
+    "Lettura",
+    "Modifica",
+    "Scorrere",
+    "Comprehension"
+   ],
+   "parti": [
+    {
+     "nome": "Una riga",
+     "descrizione": "La sintassi di base, un’istruzione alla volta."
+    },
+    {
+     "nome": "Più righe",
+     "descrizione": "Cicli, conteggi e dizionari dentro dizionari."
+    },
+    {
+     "nome": "Piccole funzioni",
+     "descrizione": "Con def e return, provate su più chiamate."
+    }
+   ],
+   "esercizi": [
+    {
+     "id": "d_crea",
+     "parte": 0,
+     "d": 1,
+     "arg": 0,
+     "titolo": "Dizionario letterale",
+     "testo": "Crea `eta` con due chiavi di testo: Ada vale `36`, Bo vale `41`.",
+     "dato": "",
+     "aiuto": "Graffe fuori, chiave: valore dentro, virgola tra una coppia e l’altra.",
+     "parole": [
+      "eta",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       ""
+      ],
+      "solution": "eta = {'Ada': 36, 'Bo': 41}",
+      "check": [
+       "eta"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "d_leggi",
+     "parte": 0,
+     "d": 1,
+     "arg": 1,
+     "titolo": "Leggere un valore",
+     "testo": "Metti in `prezzo` il valore associato alla chiave `\"pane\"` nel dizionario `listino`.",
+     "dato": "listino = {'latte': 1.6, 'pane': 2.4}",
+     "aiuto": "Come con le liste servono le quadre, ma dentro va la chiave.",
+     "parole": [
+      "prezzo",
+      "listino",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "listino = {'latte': 1.6, 'pane': 2.4}",
+       "listino = {'pane': 3}"
+      ],
+      "solution": "prezzo = listino['pane']",
+      "check": [
+       "prezzo"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "d_imposta",
+     "parte": 0,
+     "d": 1,
+     "arg": 2,
+     "titolo": "Aggiungere o cambiare",
+     "testo": "Assegna `28` alla chiave `\"Fisica\"` di `voti`, sia che la chiave ci sia già sia che manchi.",
+     "dato": "voti = {'Analisi': 25}",
+     "aiuto": "Un’assegnazione con le quadre a sinistra crea la chiave o ne sostituisce il valore.",
+     "parole": [
+      "voti",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "voti = {'Analisi': 25}",
+       "voti = {'Fisica': 18, 'Lab': 30}",
+       "voti = {}"
+      ],
+      "solution": "voti['Fisica'] = 28",
+      "check": [
+       "voti"
+      ],
+      "inplace": [
+       "voti"
+      ],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "d_get",
+     "parte": 0,
+     "d": 2,
+     "arg": 1,
+     "titolo": "Una chiave che può mancare",
+     "testo": "Metti in `quanti` il valore di `scorte` per la chiave contenuta in `nome`, oppure `0` se la chiave non c’è.",
+     "dato": "scorte = {'viti': 40, 'dadi': 12}\nnome = 'dadi'",
+     "aiuto": ".get(chiave, valore_di_riserva) non dà errore se la chiave manca.",
+     "parole": [
+      "quanti",
+      "scorte",
+      "nome",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "scorte = {'viti': 40, 'dadi': 12}\nnome = 'dadi'",
+       "scorte = {'viti': 40}\nnome = 'rondelle'",
+       "scorte = {}\nnome = 'viti'"
+      ],
+      "solution": "quanti = scorte.get(nome, 0)",
+      "check": [
+       "quanti"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "d_pop",
+     "parte": 0,
+     "d": 2,
+     "arg": 2,
+     "titolo": "Togliere una chiave",
+     "testo": "Elimina la chiave `\"tmp\"` da `dati` e salva in `vecchio` il valore che aveva.",
+     "dato": "dati = {'a': 1, 'tmp': 7}",
+     "aiuto": "Esiste .pop() anche per i dizionari, ma vuole la chiave.",
+     "parole": [
+      "dati",
+      "vecchio",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "dati = {'a': 1, 'tmp': 7}",
+       "dati = {'tmp': 'x'}",
+       "dati = {'tmp': 0, 'b': 2, 'c': 3}"
+      ],
+      "solution": "vecchio = dati.pop('tmp')",
+      "check": [
+       "dati",
+       "vecchio"
+      ],
+      "inplace": [
+       "dati"
+      ],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "d_chiavi",
+     "parte": 0,
+     "d": 2,
+     "arg": 3,
+     "titolo": "Chiavi in ordine",
+     "testo": "Crea `nomi`: la lista delle chiavi di `eta`, in ordine alfabetico.",
+     "dato": "eta = {'Zoe': 20, 'Ada': 36, 'Leo': 28}",
+     "aiuto": "Scorrere un dizionario dà le chiavi, quindi una funzione che ordina può riceverlo così com’è.",
+     "parole": [
+      "nomi",
+      "eta",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "eta = {'Zoe': 20, 'Ada': 36, 'Leo': 28}",
+       "eta = {}",
+       "eta = {'b': 1, 'a': 2}"
+      ],
+      "solution": "nomi = sorted(eta)",
+      "check": [
+       "nomi"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "d_valori",
+     "parte": 0,
+     "d": 2,
+     "arg": 3,
+     "titolo": "Sommare i valori",
+     "testo": "Metti in `totale` la somma dei valori di `spese`.",
+     "dato": "spese = {'affitto': 500, 'cibo': 210}",
+     "aiuto": ".values() dà i valori, e sum() li somma.",
+     "parole": [
+      "totale",
+      "spese",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "spese = {'affitto': 500, 'cibo': 210}",
+       "spese = {}",
+       "spese = {'a': 1, 'b': 2, 'c': 3}"
+      ],
+      "solution": "totale = sum(spese.values())",
+      "check": [
+       "totale"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "d_zip",
+     "parte": 0,
+     "d": 3,
+     "arg": 0,
+     "titolo": "Da due liste",
+     "testo": "Crea `registro`, che associa a ogni elemento di `nomi` il voto nella stessa posizione di `voti`.",
+     "dato": "nomi = ['Ada', 'Bo']\nvoti = [30, 27]",
+     "aiuto": "zip accoppia le due liste, e dict trasforma le coppie in un dizionario.",
+     "parole": [
+      "registro",
+      "nomi",
+      "voti",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "nomi = ['Ada', 'Bo']\nvoti = [30, 27]",
+       "nomi = []\nvoti = []",
+       "nomi = ['x', 'y', 'z']\nvoti = [1, 2, 3]"
+      ],
+      "solution": "registro = dict(zip(nomi, voti))",
+      "check": [
+       "registro"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "d_comp",
+     "parte": 0,
+     "d": 3,
+     "arg": 4,
+     "titolo": "Dict comprehension",
+     "testo": "Con una dict comprehension crea `quadrati`, che associa a ogni numero di `nums` il suo quadrato.",
+     "dato": "nums = [1, 2, 3]",
+     "aiuto": "Come una list comprehension, ma tra graffe e con chiave: valore prima del for.",
+     "parole": [
+      "quadrati",
+      "nums",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "nums = [1, 2, 3]",
+       "nums = []",
+       "nums = [-4, 10]"
+      ],
+      "solution": "quadrati = {n: n ** 2 for n in nums}",
+      "check": [
+       "quadrati"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": "DictComp",
+      "fun": null
+     }
+    },
+    {
+     "id": "d_filtra",
+     "parte": 0,
+     "d": 3,
+     "arg": 4,
+     "titolo": "Filtrare un dizionario",
+     "testo": "Con una dict comprehension crea `promossi`: solo le coppie di `voti` con valore almeno `18`.",
+     "dato": "voti = {'Ada': 30, 'Bo': 15, 'Cy': 18}",
+     "aiuto": "Per avere insieme chiave e valore si scorre .items(): for nome, voto in voti.items().",
+     "parole": [
+      "promossi",
+      "voti",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "voti = {'Ada': 30, 'Bo': 15, 'Cy': 18}",
+       "voti = {'Bo': 10}",
+       "voti = {'X': 17, 'Y': 25}"
+      ],
+      "solution": "promossi = {nome: voto for nome, voto in voti.items() if voto >= 18}",
+      "check": [
+       "promossi"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": "DictComp",
+      "fun": null
+     }
+    },
+    {
+     "id": "d_conta",
+     "parte": 1,
+     "d": 3,
+     "arg": 3,
+     "titolo": "Contare le lettere",
+     "testo": "Crea `conteggi`, che associa a ogni lettera di `parola` quante volte compare.",
+     "dato": "parola = 'banana'",
+     "aiuto": "Parti da {} e a ogni lettera aumenta di uno conteggi.get(lettera, 0).",
+     "parole": [
+      "conteggi",
+      "parola",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "parola = 'banana'",
+       "parola = ''",
+       "parola = 'Anna'"
+      ],
+      "solution": "conteggi = {}\nfor c in parola:\n    conteggi[c] = conteggi.get(c, 0) + 1\n",
+      "check": [
+       "conteggi"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "d_migliore",
+     "parte": 1,
+     "d": 4,
+     "arg": 3,
+     "titolo": "La chiave del massimo",
+     "testo": "Metti in `migliore` la chiave di `punti` con il valore più alto. Non ci sono pari merito.",
+     "dato": "punti = {'Ada': 7, 'Bo': 9, 'Cy': 4}",
+     "aiuto": "max accetta key=, proprio come sorted. In alternativa scorri .items() ricordando il massimo finora.",
+     "parole": [
+      "migliore",
+      "punti",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "punti = {'Ada': 7, 'Bo': 9, 'Cy': 4}",
+       "punti = {'solo': 0}",
+       "punti = {'z': -1, 'a': -5}"
+      ],
+      "solution": "migliore = max(punti, key=lambda nome: punti[nome])",
+      "check": [
+       "migliore"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "d_annidato",
+     "parte": 1,
+     "d": 4,
+     "arg": 1,
+     "titolo": "Dizionari annidati",
+     "testo": "`stazioni` associa a ogni città un dizionario di misure. Crea `caldo`: la lista delle città con `\"temp\"` maggiore di `soglia`, nell’ordine in cui compaiono.",
+     "dato": "stazioni = {'Bari': {'temp': 31, 'vento': 8}, 'Como': {'temp': 22, 'vento': 3}}\nsoglia = 25",
+     "aiuto": "for citta, misure in stazioni.items(): qui misure è a sua volta un dizionario.",
+     "parole": [
+      "caldo",
+      "stazioni",
+      "soglia",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "stazioni = {'Bari': {'temp': 31, 'vento': 8}, 'Como': {'temp': 22, 'vento': 3}}\nsoglia = 25",
+       "stazioni = {}\nsoglia = 0",
+       "stazioni = {'B': {'temp': 5}, 'A': {'temp': 9}, 'C': {'temp': 4}}\nsoglia = 4"
+      ],
+      "solution": "caldo = []\nfor citta, misure in stazioni.items():\n    if misure['temp'] > soglia:\n        caldo.append(citta)\n",
+      "check": [
+       "caldo"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "d_inverti",
+     "parte": 1,
+     "d": 5,
+     "arg": 2,
+     "titolo": "Invertire chiavi e valori",
+     "testo": "Crea `per_reparto`, che associa a ogni reparto la lista delle persone che ci lavorano. `reparti` associa a ogni persona il suo reparto.",
+     "dato": "reparti = {'Ada': 'laser', 'Bo': 'ottica', 'Cy': 'laser'}",
+     "aiuto": "Prima di fare append la lista deve esistere: creala se il reparto non è ancora tra le chiavi.",
+     "parole": [
+      "per_reparto",
+      "reparti",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "reparti = {'Ada': 'laser', 'Bo': 'ottica', 'Cy': 'laser'}",
+       "reparti = {}",
+       "reparti = {'x': 'a', 'y': 'b'}"
+      ],
+      "solution": "per_reparto = {}\nfor persona, reparto in reparti.items():\n    if reparto not in per_reparto:\n        per_reparto[reparto] = []\n    per_reparto[reparto].append(persona)\n",
+      "check": [
+       "per_reparto"
+      ],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": null
+     }
+    },
+    {
+     "id": "df_unisci",
+     "parte": 2,
+     "d": 4,
+     "arg": 0,
+     "titolo": "unisci(a, b)",
+     "testo": "Scrivi `unisci(a, b)`, che restituisce un dizionario nuovo con le chiavi di entrambi. Se una chiave è in tutti e due, vale il valore di `b`. I dizionari ricevuti non devono cambiare.",
+     "dato": "unisci({'x': 1, 'y': 2}, {'y': 9, 'z': 3})  # {'x': 1, 'y': 9, 'z': 3}",
+     "aiuto": "Fai una copia di a, poi aggiornala con .update(b). Esiste anche a | b.",
+     "parole": [
+      "def ",
+      "return ",
+      "unisci",
+      "a",
+      "b",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "{'x': 1, 'y': 2}, {'y': 9, 'z': 3}",
+       "{}, {}",
+       "{'k': 1}, {}"
+      ],
+      "solution": "def unisci(a, b):\n    nuovo = a.copy()\n    nuovo.update(b)\n    return nuovo\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "unisci"
+     }
+    },
+    {
+     "id": "df_classifica",
+     "parte": 2,
+     "d": 4,
+     "arg": 3,
+     "titolo": "classifica(punti)",
+     "testo": "Scrivi `classifica(punti)`, che restituisce la lista delle coppie (nome, valore) dal valore più alto al più basso.",
+     "dato": "classifica({'Ada': 7, 'Bo': 9, 'Cy': 4})  # [('Bo', 9), ('Ada', 7), ('Cy', 4)]",
+     "aiuto": ".items() dà le coppie, e sorted le ordina con key e reverse.",
+     "parole": [
+      "def ",
+      "return ",
+      "classifica",
+      "punti",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "lambda ",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "{'Ada': 7, 'Bo': 9, 'Cy': 4}",
+       "{}",
+       "{'a': 1, 'b': 1.5}"
+      ],
+      "solution": "def classifica(punti):\n    return sorted(punti.items(), key=lambda c: c[1], reverse=True)\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "classifica"
+     }
+    },
+    {
+     "id": "df_parole",
+     "parte": 2,
+     "d": 5,
+     "arg": 2,
+     "titolo": "conta_parole(testo)",
+     "testo": "Scrivi `conta_parole(testo)`, che restituisce quante volte compare ogni parola, senza distinguere maiuscole e minuscole. Le parole sono separate da spazi.",
+     "dato": "conta_parole('Il gatto e il cane')  # {'il': 2, 'gatto': 1, 'e': 1, 'cane': 1}",
+     "aiuto": ".lower() rende minuscolo il testo, .split() lo divide in parole. Poi conti come con le lettere.",
+     "parole": [
+      "def ",
+      "return ",
+      "conta_parole",
+      "testo",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "'Il gatto e il cane'",
+       "''",
+       "'a A a b'"
+      ],
+      "solution": "def conta_parole(testo):\n    conteggi = {}\n    for parola in testo.lower().split():\n        conteggi[parola] = conteggi.get(parola, 0) + 1\n    return conteggi\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "conta_parole"
+     }
+    },
+    {
+     "id": "df_medie",
+     "parte": 2,
+     "d": 6,
+     "arg": 4,
+     "titolo": "medie(misure)",
+     "testo": "Scrivi `medie(misure)`: riceve una lista di coppie (sensore, valore) e restituisce un dizionario con la media dei valori di ogni sensore.",
+     "dato": "medie([('A', 2), ('B', 5), ('A', 4)])  # {'A': 3.0, 'B': 5.0}",
+     "aiuto": "Due passaggi: raccogli i valori di ogni sensore in una lista, poi calcola le medie con una dict comprehension.",
+     "parole": [
+      "def ",
+      "return ",
+      "medie",
+      "misure",
+      "x",
+      "for ",
+      "in ",
+      "if ",
+      "else",
+      "print()"
+     ],
+     "req": {
+      "cases": [
+       "[('A', 2), ('B', 5), ('A', 4)]",
+       "[]",
+       "[('x', 1)]",
+       "[('p', 0), ('p', 1), ('q', 3), ('p', 2)]"
+      ],
+      "solution": "def medie(misure):\n    gruppi = {}\n    for sensore, valore in misure:\n        gruppi.setdefault(sensore, []).append(valore)\n    return {s: sum(v) / len(v) for s, v in gruppi.items()}\n",
+      "check": [],
+      "inplace": [],
+      "keep": [],
+      "need": null,
+      "fun": "medie"
+     }
+    }
+   ]
+  }
+ ]
+}
